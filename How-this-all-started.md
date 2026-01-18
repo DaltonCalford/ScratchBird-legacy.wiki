@@ -1,6 +1,6 @@
 # How this all started
 
-This page explains why ScratchBird exists and why I chose to build it the way it is.
+This page explains why ScratchBird exists and why I made the choices that shaped it.
 
 ---
 
@@ -16,17 +16,17 @@ This page explains why ScratchBird exists and why I chose to build it the way it
 
 ## The long relationship with Firebird
 
-I first met Firebird (then Interbase) in 1995. It shipped with Delphi and the Borland tools I was using. It was stable, fast, and single-file, which made it easy to manage. When it went open-source I wanted to contribute, but the codebase felt like a maze of C-to-C++ migrations, many authors, and hidden complexity.
+I first met Firebird (then Interbase) in 1995. It shipped with Delphi and the Borland tools I was using. It was stable, fast, and single-file, which made it easy to manage. That simplicity left a strong impression: the database felt dependable and approachable. When it went open-source I wanted to contribute, but the codebase felt like a maze of C-to-C++ migrations, many authors, and hidden complexity.
 
-For years I admired it from a distance and told myself I would eventually figure it out.
+For years I admired it from a distance and told myself I would eventually figure it out. I kept the idea on the shelf, waiting for the right time and the right tools.
 
 ---
 
 ## The catalyst
 
-Two things changed everything at once: I was laid off, and AI coding tools like Gemini and Claude were suddenly good enough to be useful. I used them to learn Python, and that showed me a new path: AI could be my translator and guide through a huge, unfamiliar system.
+Two things changed everything at once: I was laid off, and AI coding tools like Gemini and Claude were suddenly good enough to be useful. I used them to learn Python, and that showed me a new path. If AI could help me learn quickly, maybe it could help me navigate a huge, unfamiliar codebase too.
 
-That gave me a mission: pull down Firebird 6, map the code, and finally learn it well enough to contribute.
+That gave me a mission: pull down Firebird 6, map the code, and finally learn it well enough to contribute. I wanted a clear map before touching anything.
 
 ---
 
@@ -37,35 +37,35 @@ I created a new project name for two reasons:
 - To avoid confusion with the real Firebird project.
 - To give myself a safe sandbox while I shook the rust off my C++ skills.
 
-The name also reflects a 25-year itch to make Firebird do things I always wished it could.
+The name also reflects a 25-year itch to make Firebird do things I always wished it could. The goal was not to replace Firebird, but to explore what it could become if I had a clean place to experiment.
 
-With AI handling the heavy lifting, the initial migration took about a week instead of months, and I got a clean compile. That was the start of ScratchBird.
+With AI handling the heavy lifting, the initial migration took about a week instead of months, and I got a clean compile. That was the start of ScratchBird, and it gave me confidence that this approach could work.
 
 ---
 
 ## When the refactor hit the wall
 
-Not long after those first articles, it became obvious that the AIs of the time could not safely refactor the original codebase. Firebird had custom tools, unique solutions, and decades of C-to-C++ history, and the models did not understand the full picture. I could see them guessing.
+Not long after those first articles, it became obvious that the AIs of the time could not safely refactor the original codebase. Firebird had custom tools, unique solutions, and decades of C-to-C++ history, and the models did not understand the full picture. I could see them guessing, and that is not a safe place to be when you are touching core engine code.
 
-I had to decide whether to keep wrestling with that reality. I chose to keep going, but with a new approach: AI was good (not perfect), so it needed a strict process.
+I had to decide whether to keep wrestling with that reality. I chose to keep going, but with a new approach: treat AI like a powerful tool that needs a strict process. That decision shaped everything that followed.
 
 ---
 
 ## Early wins and hard lessons
 
-My first task was small: bring trusted authentication to Linux by following the Windows implementation. AI helped me research, code, and document it, and a two-day task became a few hours. That felt like a breakthrough.
+My first task was small: bring trusted authentication to Linux by following the Windows implementation. AI helped me research, code, and document it, and a two-day task became a few hours. That felt like a breakthrough and showed me where AI could shine.
 
-The next task was ambitious: remote database query support. I gave the AI a big idea and too much freedom. It changed code all over the project, invented APIs, and produced something unsafe and non-standard.
+The next task was ambitious: remote database query support. I gave the AI a big idea and too much freedom. It changed code all over the project, invented APIs, and produced something unsafe and non-standard. It was fast, but it was wrong.
 
-That failure taught the most important lesson of this project: AI needs guardrails. It is a powerful assistant, not a decision-maker.
+That failure taught the most important lesson of this project: AI needs guardrails. It is a powerful assistant, not a decision-maker. That became the guiding rule.
 
 ---
 
 ## Building the guardrails
 
-When I started, AI did not have features that are now standard (like skills). The context window was small, and when a model did not know how to do something, it would keep going and waste time on the wrong work.
+When I started, AI did not have features that are now standard (like skills). The context window was small, and when a model did not know how to do something, it would keep going and waste time on the wrong work. That behavior is dangerous in a database engine, so the process had to be designed to catch it.
 
-So I treated AI like any other programming language: define goals, compile specifications, build plans, create processes, and make sure I had ways to detect when the AI was wrong.
+So I treated AI like any other programming language: define goals, compile specifications, build plans, create processes, and make sure I had ways to detect when the AI was wrong. It was about reducing risk and making progress repeatable.
 
 The core pattern became cross-checking:
 
@@ -73,7 +73,7 @@ The core pattern became cross-checking:
 - A second AI reads the tests and builds the tools or harnesses.
 - A third AI uses those tools to verify whether the code matches the tests.
 
-Sometimes that trio was Claude, Gemini-cli, and Ollama on my home lab. Later I added Codex (December 2025). With that process in place, I archived the old work in git history and began again with a clean, spec-driven foundation.
+Sometimes that trio was Claude, Gemini-cli, and Ollama on my home lab. Later I added Codex (December 2025). With that process in place, I archived the old work in git history and began again with a clean, spec-driven foundation. The reset was not a failure, it was a decision to build on something solid.
 
 This turned ScratchBird into a real experiment: can AI handle a large, complex project without failing, and can I manage it to completion?
 
@@ -81,7 +81,7 @@ This turned ScratchBird into a real experiment: can AI handle a large, complex p
 
 ## The testing turning point
 
-After that near-miss, I focused on safety. The fastest way to build safe software was to build a test harness.
+After that near-miss, I focused on safety. The fastest way to build safe software was to build a test harness. If I could not test changes, I could not trust them.
 
 Instead of asking AI to rewrite thousands of SQL tests, I asked it to build a tool that could convert legacy suites into command-line regression tests. That shift paid off immediately: I had repeatable tests and real confidence that new work was not breaking old behavior.
 
@@ -89,13 +89,13 @@ Instead of asking AI to rewrite thousands of SQL tests, I asked it to build a to
 
 ## Why ScratchBird is built the way it is
 
-These experiences shaped the core philosophy:
+These experiences shaped the core philosophy. Each item is a choice I made to reduce risk and keep the project honest:
 
-- **Architecture clarity** over shortcuts. Strict boundaries between the engine, parsers, and wire protocols prevent hidden coupling and AI-driven mistakes.
-- **MGA correctness** over MVCC lookalikes. The project is anchored to Firebird's Multi-Generational Architecture and its specific rules.
-- **Compatibility without betrayal.** Emulated parsers must match their dialects and must not expose ScratchBird-only features.
-- **Tests as armor.** Every major change needs a regression path, because speed without safety is a trap.
-- **Process discipline.** Specs, plans, and independent verification are required to keep the AI honest.
+- **Architecture clarity** over shortcuts. I chose strict boundaries between the engine, parsers, and wire protocols to avoid hidden coupling and AI-driven mistakes.
+- **MGA correctness** over MVCC lookalikes. I anchored the engine to Firebird's Multi-Generational Architecture because it is proven and predictable.
+- **Compatibility without betrayal.** I require emulated parsers to match their dialects and avoid ScratchBird-only features, or the illusion breaks.
+- **Tests as armor.** I made every major change earn a regression path, because speed without safety is a trap.
+- **Process discipline.** I rely on specs, plans, and independent verification to keep the AI honest.
 - **Human validation.** AI can move fast, but the final 5 percent is still expert judgment.
 
 ---
