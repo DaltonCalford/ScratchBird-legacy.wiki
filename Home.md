@@ -13,6 +13,7 @@
 
 ### 📘 Introduction
 - [How this all started](How-this-all-started) - Why ScratchBird exists and how it evolved
+- [What makes ScratchBird different](What-makes-ScratchBird-different) - The design choices that set it apart
 
 ### 🚀 Getting Started
 - [**Getting Started Guide**](Getting-Started) - Quick start in < 5 minutes
