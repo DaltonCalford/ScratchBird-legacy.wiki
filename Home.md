@@ -11,6 +11,9 @@
 
 ## Quick Links
 
+### 📘 Introduction
+- [How this all started](How-this-all-started) - Why ScratchBird exists and how it evolved
+
 ### 🚀 Getting Started
 - [**Getting Started Guide**](Getting-Started) - Quick start in < 5 minutes
 - [Installation Guides](installation) - Platform-specific installation
