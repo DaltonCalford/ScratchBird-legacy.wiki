@@ -107,6 +107,7 @@
 ### 📚 Reference
 - [SQL Syntax](reference-SQL-Syntax)
 - [Data Types](reference-Data-Types)
+- [Feature Comparison](Feature-Comparison)
 - [Context Variables](reference-Context-Variables)
 - [Operators](reference-Operators)
 - [Functions](reference-Functions)

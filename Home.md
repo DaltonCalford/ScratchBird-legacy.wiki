@@ -24,6 +24,7 @@
 - [Developers Guide](developer-guide) - Architecture and specs map
 - [Command Line Tools](cli-tools) - CLI reference and commands
 - [Language Guides](language-guides) - Dialect-specific SQL guides
+- [Feature Comparison](Feature-Comparison) - ScratchBird vs other engines and SQL standard
 - [User Guides](user-guides) - Feature documentation
 - [Tutorials](tutorials) - Step-by-step learning
 
