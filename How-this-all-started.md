@@ -28,6 +28,8 @@ Two things changed everything at once: I was laid off, and AI coding tools like 
 
 That gave me a mission: pull down Firebird 6, map the code, and finally learn it well enough to contribute. I wanted a clear map before touching anything, not another blind refactor. The goal was understanding first.
 
+I also started documenting the journey on LinkedIn. Part of it was to learn how that platform works, and part of it was the reality of a job search. Each article linked back to the project and helped me stay honest about what was real progress versus wishful thinking.
+
 ---
 
 ## Why "ScratchBird"
@@ -47,7 +49,7 @@ With AI handling the heavy lifting, the initial migration took about a week inst
 
 ## When the refactor hit the wall
 
-Not long after those first articles, it became obvious that the AIs of the time could not safely refactor the original codebase. Firebird had custom tools, unique solutions, and decades of C-to-C++ history, and the models did not understand the full picture. They sounded confident even when they were guessing, and that is not a safe place to be when you are touching core engine code.
+Not long after those early LinkedIn articles, it became obvious that the AIs of the time could not safely refactor the original codebase. Firebird had custom tools, unique solutions, and decades of C-to-C++ history, and the models did not understand the full picture. They sounded confident even when they were guessing, and that is not a safe place to be when you are touching core engine code.
 
 I had to decide whether to keep wrestling with that reality. I chose to keep going, but with a new approach: treat AI like a powerful tool that needs a strict process. That decision shaped everything that followed.
 
