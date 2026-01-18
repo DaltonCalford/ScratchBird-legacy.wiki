@@ -17,8 +17,8 @@ A high-level migration plan for moving data into ScratchBird.
 
 ## References
 
-- [Migration Overview](../migration/Migration-Overview.md)
-- [From Firebird](../migration/From-Firebird.md)
-- [From PostgreSQL](../migration/From-PostgreSQL.md)
-- [From MySQL](../migration/From-MySQL.md)
-- [Performance Tuning](../user-guides/Performance-Tuning.md)
+- [Migration Overview](migration-Migration-Overview)
+- [From Firebird](migration-From-Firebird)
+- [From PostgreSQL](migration-From-PostgreSQL)
+- [From MySQL](migration-From-MySQL)
+- [Performance Tuning](user-guides-Performance-Tuning)

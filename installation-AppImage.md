@@ -26,8 +26,8 @@ chmod +x scratchbird.AppImage
 ## Notes
 
 - Default native port: `3092`
-- Config file: [sb_server.conf](../configuration/sb_server.conf.md)
-- For PostgreSQL/MySQL/Firebird emulation ports, see [sb_server](../cli-tools/sb-server.md).
+- Config file: [sb_server.conf](configuration-sb_server.conf)
+- For PostgreSQL/MySQL/Firebird emulation ports, see [sb_server](cli-tools-sb-server).
 
 ## Troubleshooting
 
@@ -37,4 +37,4 @@ If the AppImage fails to run, confirm FUSE is available:
 sudo modprobe fuse
 ```
 
-See [Installation Issues](../troubleshooting/Installation-Issues.md) for more.
+See [Installation Issues](troubleshooting-Installation-Issues) for more.

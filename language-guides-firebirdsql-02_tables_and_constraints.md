@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # Firebird SQL - Tables and Constraints
 
@@ -265,7 +265,7 @@ See "Known Limitations" section for complete details.
 
 - [ALTER TABLE](#alter-table) - Modify table structure
 - [DROP TABLE](#drop-table) - Remove a table
-- [CREATE INDEX](03_indexes_views_sequences.md#create-index) - Add indexes to tables
+- [CREATE INDEX](language-guides-firebirdsql-03_indexes_views_sequences#create-index) - Add indexes to tables
 
 ---
 
@@ -556,7 +556,7 @@ For better performance when clearing large tables:
 
 ### Related Features
 
-- [DELETE](07_dml_modification.md#delete) - Remove specific rows
+- [DELETE](language-guides-firebirdsql-07_dml_modification#delete) - Remove specific rows
 - [DROP TABLE](#drop-table) - Remove entire table
 
 ---

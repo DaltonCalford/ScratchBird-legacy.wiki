@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # Firebird SQL - Programmable SQL (PSQL)
 
@@ -284,7 +284,7 @@ BEGIN
 END;
 ```
 
-Trigger quick reference: [Trigger Cheat Sheet](../../user-guides/Trigger-Cheat-Sheet.md)
+Trigger quick reference: [Trigger Cheat Sheet](user-guides-Trigger-Cheat-Sheet)
 
 ### Trigger Context Variables (NEW / OLD)
 

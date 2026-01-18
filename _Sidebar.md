@@ -9,118 +9,118 @@
 ---
 
 ### 🧭 Developers Guide
-- [Overview](developer-guide/README)
-- [Architecture](developer-guide/Architecture)
-- [Core Engine](developer-guide/Core-Engine)
-- [Storage](developer-guide/Storage)
-- [Transactions (MGA)](developer-guide/Transactions)
-- [SBLR and BLR Mapping](developer-guide/SBLR)
-- [Parsers and Emulation](developer-guide/Parsers)
-- [Network and Listeners](developer-guide/Network-Listeners)
-- [Security](developer-guide/Security)
-- [Testing and Audit](developer-guide/Testing-and-Audit)
+- [Overview](developer-guide)
+- [Architecture](developer-guide-Architecture)
+- [Core Engine](developer-guide-Core-Engine)
+- [Storage](developer-guide-Storage)
+- [Transactions (MGA)](developer-guide-Transactions)
+- [SBLR and BLR Mapping](developer-guide-SBLR)
+- [Parsers and Emulation](developer-guide-Parsers)
+- [Network and Listeners](developer-guide-Network-Listeners)
+- [Security](developer-guide-Security)
+- [Testing and Audit](developer-guide-Testing-and-Audit)
 
 ---
 
 ### 🧰 Command Line Tools
-- [Overview](cli-tools/README)
-- [sb_server](cli-tools/sb-server)
-- [sb_isql](cli-tools/sb-isql)
-- [sb_fb_isql](cli-tools/sb-fb-isql)
-- [sb_pg_isql](cli-tools/sb-pg-isql)
-- [sb_my_isql](cli-tools/sb-my-isql)
-- [sb_security](cli-tools/sb-security)
-- [sb_backup](cli-tools/sb-backup)
-- [sb_verify](cli-tools/sb-verify)
-- [sb_admin](cli-tools/sb-admin)
+- [Overview](cli-tools)
+- [sb_server](cli-tools-sb-server)
+- [sb_isql](cli-tools-sb-isql)
+- [sb_fb_isql](cli-tools-sb-fb-isql)
+- [sb_pg_isql](cli-tools-sb-pg-isql)
+- [sb_my_isql](cli-tools-sb-my-isql)
+- [sb_security](cli-tools-sb-security)
+- [sb_backup](cli-tools-sb-backup)
+- [sb_verify](cli-tools-sb-verify)
+- [sb_admin](cli-tools-sb-admin)
 
 ---
 
 ### 🧾 Language Guides
-- [Overview](language-guides/README)
-- [ScratchBird Native (V2)](language-guides/native/README)
-- [Firebird SQL Emulation](language-guides/firebirdsql/README)
-- [PostgreSQL Emulation](language-guides/postgresql/README)
-- [MySQL Emulation](language-guides/mysql/README)
+- [Overview](language-guides)
+- [ScratchBird Native (V2)](language-guides-native)
+- [Firebird SQL Emulation](language-guides-firebirdsql)
+- [PostgreSQL Emulation](language-guides-postgresql)
+- [MySQL Emulation](language-guides-mysql)
 
 ---
 
 ### 📦 Installation
-- [Docker](installation/Docker)
-- [Linux](installation/Linux)
-- [Windows](installation/Windows)
-- [macOS](installation/macOS)
-- [Kubernetes](installation/Kubernetes)
-- [AppImage](installation/AppImage)
-- [DEB Package](installation/DEB-Package)
-- [RPM Package](installation/RPM-Package)
-- [Homebrew](installation/Homebrew)
+- [Docker](installation-Docker)
+- [Linux](installation-Linux)
+- [Windows](installation-Windows)
+- [macOS](installation-macOS)
+- [Kubernetes](installation-Kubernetes)
+- [AppImage](installation-AppImage)
+- [DEB Package](installation-DEB-Package)
+- [RPM Package](installation-RPM-Package)
+- [Homebrew](installation-Homebrew)
 
 ---
 
 ### 💻 Drivers
-- [Python](drivers/Python)
-- [Node.js/TypeScript](drivers/NodeJS-TypeScript)
-- [Java JDBC](drivers/Java-JDBC)
-- [C#/.NET](drivers/CSharp-DotNet)
-- [Go](drivers/Go)
-- [PHP](drivers/PHP)
-- [Pascal/Delphi](drivers/Pascal-Delphi)
-- [ODBC](drivers/ODBC)
+- [Python](drivers-Python)
+- [Node.js/TypeScript](drivers-NodeJS-TypeScript)
+- [Java JDBC](drivers-Java-JDBC)
+- [C#/.NET](drivers-CSharp-DotNet)
+- [Go](drivers-Go)
+- [PHP](drivers-PHP)
+- [Pascal/Delphi](drivers-Pascal-Delphi)
+- [ODBC](drivers-ODBC)
 
 ---
 
 ### 🔄 Migration
-- [Overview](migration/Migration-Overview)
-- [From Firebird](migration/From-Firebird) ⭐
-- [From PostgreSQL](migration/From-PostgreSQL)
-- [From MySQL](migration/From-MySQL)
-- [Checklist](migration/Migration-Checklist)
+- [Overview](migration-Migration-Overview)
+- [From Firebird](migration-From-Firebird) ⭐
+- [From PostgreSQL](migration-From-PostgreSQL)
+- [From MySQL](migration-From-MySQL)
+- [Checklist](migration-Migration-Checklist)
 
 ---
 
 ### 📖 User Guides
-- [Transactions](user-guides/Transactions)
-- [Sequences](user-guides/Sequences)
-- [Indexes](user-guides/Indexes)
-- [Triggers](user-guides/Triggers)
-- [Trigger Cheat Sheet](user-guides/Trigger-Cheat-Sheet)
-- [Procedures](user-guides/Procedures)
-- [Security](user-guides/Security)
-- [Backup & Restore](user-guides/Backup-Restore)
-- [Performance](user-guides/Performance-Tuning)
-- [Vector Search](user-guides/Vector-Search)
+- [Transactions](user-guides-Transactions)
+- [Sequences](user-guides-Sequences)
+- [Indexes](user-guides-Indexes)
+- [Triggers](user-guides-Triggers)
+- [Trigger Cheat Sheet](user-guides-Trigger-Cheat-Sheet)
+- [Procedures](user-guides-Procedures)
+- [Security](user-guides-Security)
+- [Backup & Restore](user-guides-Backup-Restore)
+- [Performance](user-guides-Performance-Tuning)
+- [Vector Search](user-guides-Vector-Search)
 
 ---
 
 ### 🎓 Tutorials
-- [First Application](tutorials/First-Application)
-- [Python Flask App](tutorials/Web-App-Python-Flask)
-- [Node.js Express](tutorials/Web-App-NodeJS-Express)
-- [Delphi Desktop](tutorials/Desktop-App-Delphi)
-- [REST API Design](tutorials/REST-API-Design)
-- [Data Migration Project](tutorials/Data-Migration-Project)
-- [Docker Deployment](tutorials/Docker-Deployment)
+- [First Application](tutorials-First-Application)
+- [Python Flask App](tutorials-Web-App-Python-Flask)
+- [Node.js Express](tutorials-Web-App-NodeJS-Express)
+- [Delphi Desktop](tutorials-Desktop-App-Delphi)
+- [REST API Design](tutorials-REST-API-Design)
+- [Data Migration Project](tutorials-Data-Migration-Project)
+- [Docker Deployment](tutorials-Docker-Deployment)
 
 ---
 
 ### 📚 Reference
-- [SQL Syntax](reference/SQL-Syntax)
-- [Data Types](reference/Data-Types)
-- [Context Variables](reference/Context-Variables)
-- [Operators](reference/Operators)
-- [Functions](reference/Functions)
-- [Error Codes](reference/Error-Codes)
-- [Glossary](reference/Glossary)
+- [SQL Syntax](reference-SQL-Syntax)
+- [Data Types](reference-Data-Types)
+- [Context Variables](reference-Context-Variables)
+- [Operators](reference-Operators)
+- [Functions](reference-Functions)
+- [Error Codes](reference-Error-Codes)
+- [Glossary](reference-Glossary)
 
 ---
 
 ### 🔧 Troubleshooting
-- [Common Errors](troubleshooting/Common-Errors)
-- [Performance Issues](troubleshooting/Performance-Issues)
-- [Connection Problems](troubleshooting/Connection-Problems)
-- [Installation Issues](troubleshooting/Installation-Issues)
-- [Debug Guide](troubleshooting/Debug-Guide)
+- [Common Errors](troubleshooting-Common-Errors)
+- [Performance Issues](troubleshooting-Performance-Issues)
+- [Connection Problems](troubleshooting-Connection-Problems)
+- [Installation Issues](troubleshooting-Installation-Issues)
+- [Debug Guide](troubleshooting-Debug-Guide)
 
 ---
 

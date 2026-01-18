@@ -27,9 +27,9 @@ sudo systemctl stop scratchbird
 ## Notes
 
 - Default native port: `3092`
-- Config: [sb_server.conf](../configuration/sb_server.conf.md)
+- Config: [sb_server.conf](configuration-sb_server.conf)
 - Logs: `/var/log/scratchbird/` (if package installs logging)
 
 ## Troubleshooting
 
-See [Installation Issues](../troubleshooting/Installation-Issues.md) for common issues.
+See [Installation Issues](troubleshooting-Installation-Issues) for common issues.

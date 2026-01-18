@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # MySQL Programmable SQL
 
@@ -305,7 +305,7 @@ DROP FUNCTION [IF EXISTS] function_name
 
 Triggers are database callbacks that automatically execute in response to specific events on a table.
 
-Trigger quick reference: [Trigger Cheat Sheet](../../user-guides/Trigger-Cheat-Sheet.md)
+Trigger quick reference: [Trigger Cheat Sheet](user-guides-Trigger-Cheat-Sheet)
 
 ### CREATE TRIGGER
 

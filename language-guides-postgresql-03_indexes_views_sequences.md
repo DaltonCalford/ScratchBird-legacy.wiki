@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # PostgreSQL Indexes, Views, and Sequences
 
@@ -211,7 +211,7 @@ CREATE INDEX idx ON table USING BRIN (timestamp_column);
 
 - [DROP INDEX](#drop-index)
 - [REINDEX](#reindex-not-yet-documented)
-- [CREATE TABLE](02_tables_and_constraints.md)
+- [CREATE TABLE](language-guides-postgresql-02_tables_and_constraints)
 
 ---
 
@@ -1044,8 +1044,8 @@ DROP SEQUENCE user_id_seq CASCADE;
 ## See Also
 
 ### Related Documentation
-- [Tables and Constraints](02_tables_and_constraints.md)
-- [DML SELECT](06_dml_select.md)
+- [Tables and Constraints](language-guides-postgresql-02_tables_and_constraints)
+- [DML SELECT](language-guides-postgresql-06_dml_select)
 - [Performance Tuning](#not-yet-available)
 
 ### Specifications

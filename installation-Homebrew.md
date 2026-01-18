@@ -21,8 +21,8 @@ brew services list
 ## Notes
 
 - Default native port: `3092`
-- Config: [sb_server.conf](../configuration/sb_server.conf.md)
+- Config: [sb_server.conf](configuration-sb_server.conf)
 
 ## Troubleshooting
 
-See [Installation Issues](../troubleshooting/Installation-Issues.md) for common issues.
+See [Installation Issues](troubleshooting-Installation-Issues) for common issues.

@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # PostgreSQL Databases and Schemas
 
@@ -306,7 +306,7 @@ CREATE SCHEMA IF NOT EXISTS operations;
 
 - [ALTER SCHEMA](#alter-schema)
 - [DROP SCHEMA](#drop-schema)
-- [SET search_path](10_session_show_set.md#set-search_path)
+- [SET search_path](language-guides-postgresql-10_session_show_set#set-search_path)
 
 ---
 
@@ -627,9 +627,9 @@ CREATE SCHEMA reference;
 ## See Also
 
 ### Related Documentation
-- [Tables and Constraints](02_tables_and_constraints.md)
-- [Session Management](10_session_show_set.md)
-- [Security (DCL)](09_security_dcl.md)
+- [Tables and Constraints](language-guides-postgresql-02_tables_and_constraints)
+- [Session Management](language-guides-postgresql-10_session_show_set)
+- [Security (DCL)](language-guides-postgresql-09_security_dcl)
 
 ### Specifications
 - `/docs/specifications/parser/POSTGRESQL_PARSER_SPECIFICATION.md`

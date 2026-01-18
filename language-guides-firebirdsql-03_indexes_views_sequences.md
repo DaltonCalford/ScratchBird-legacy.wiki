@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # Firebird SQL - Indexes, Views, and Sequences
 
@@ -208,7 +208,7 @@ See "Known Limitations" for details.
 
 - [DROP INDEX](#drop-index) - Remove an index
 - [ALTER INDEX](#alter-index) - Modify an index
-- [CREATE TABLE](02_tables_and_constraints.md#create-table) - Tables can have inline UNIQUE constraints
+- [CREATE TABLE](language-guides-firebirdsql-02_tables_and_constraints#create-table) - Tables can have inline UNIQUE constraints
 
 ---
 
@@ -347,7 +347,7 @@ See "Known Limitations" for details.
 ### Related Features
 
 - [CREATE INDEX](#create-index) - Create an index
-- [ALTER TABLE](02_tables_and_constraints.md#alter-table) - Drop constraints (which may drop associated indexes)
+- [ALTER TABLE](language-guides-firebirdsql-02_tables_and_constraints#alter-table) - Drop constraints (which may drop associated indexes)
 
 ---
 
@@ -540,7 +540,7 @@ See "Known Limitations" for details.
 ### Related Features
 
 - [DROP VIEW](#drop-view) - Remove a view
-- [SELECT](06_dml_select.md#select) - Query syntax used to define views
+- [SELECT](language-guides-firebirdsql-06_dml_select#select) - Query syntax used to define views
 
 ---
 
@@ -760,7 +760,7 @@ RETURNING current_value;
 ### Related Features
 
 - [ALTER SEQUENCE](#alter-sequence-drop-sequence) - Modify or drop a sequence
-- [CREATE TABLE](02_tables_and_constraints.md#create-table) - GENERATED AS IDENTITY columns
+- [CREATE TABLE](language-guides-firebirdsql-02_tables_and_constraints#create-table) - GENERATED AS IDENTITY columns
 
 ---
 

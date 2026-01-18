@@ -15,7 +15,7 @@ A starter checklist for building a REST API backed by ScratchBird.
 
 ## References
 
-- [Transactions](../user-guides/Transactions.md)
-- [Indexes](../user-guides/Indexes.md)
-- [Security](../user-guides/Security.md)
-- [SQL Syntax](../reference/SQL-Syntax.md)
+- [Transactions](user-guides-Transactions)
+- [Indexes](user-guides-Indexes)
+- [Security](user-guides-Security)
+- [SQL Syntax](reference-SQL-Syntax)

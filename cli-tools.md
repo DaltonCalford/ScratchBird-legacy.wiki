@@ -2,7 +2,7 @@
 
 ScratchBird command-line utilities reference.
 
-[Back to Home](../Home.md)
+[Back to Home](Home)
 
 ---
 
@@ -10,15 +10,15 @@ ScratchBird command-line utilities reference.
 
 | Tool | Description |
 |------|-------------|
-| [sb_server](sb-server.md) | Database server daemon |
-| [sb_isql](sb-isql.md) | Interactive SQL shell |
-| [sb_fb_isql](sb-fb-isql.md) | Firebird SQL shell (emulation) |
-| [sb_pg_isql](sb-pg-isql.md) | PostgreSQL wire protocol shell (emulation) |
-| [sb_my_isql](sb-my-isql.md) | MySQL wire protocol shell (emulation) |
-| [sb_backup](sb-backup.md) | Backup and restore utility |
-| [sb_verify](sb-verify.md) | Database verification |
-| [sb_security](sb-security.md) | Security management |
-| [sb_admin](sb-admin.md) | Server administration |
+| [sb_server](cli-tools-sb-server) | Database server daemon |
+| [sb_isql](cli-tools-sb-isql) | Interactive SQL shell |
+| [sb_fb_isql](cli-tools-sb-fb-isql) | Firebird SQL shell (emulation) |
+| [sb_pg_isql](cli-tools-sb-pg-isql) | PostgreSQL wire protocol shell (emulation) |
+| [sb_my_isql](cli-tools-sb-my-isql) | MySQL wire protocol shell (emulation) |
+| [sb_backup](cli-tools-sb-backup) | Backup and restore utility |
+| [sb_verify](cli-tools-sb-verify) | Database verification |
+| [sb_security](cli-tools-sb-security) | Security management |
+| [sb_admin](cli-tools-sb-admin) | Server administration |
 
 ---
 

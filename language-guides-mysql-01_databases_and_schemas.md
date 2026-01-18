@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # MySQL Databases and Schemas
 
@@ -71,8 +71,8 @@ CREATE DATABASE myapp COLLATE utf8mb4_0900_ai_ci;
 
 - See [ALTER DATABASE](#alter-database) for modifying database properties
 - See [DROP DATABASE](#drop-database--drop-schema) for removing databases
-- See [USE](10_session_show_set.md#use) for switching to a database
-- See [SHOW DATABASES](10_session_show_set.md#show-databases) for listing databases
+- See [USE](language-guides-mysql-10_session_show_set#use) for switching to a database
+- See [SHOW DATABASES](language-guides-mysql-10_session_show_set#show-databases) for listing databases
 
 ---
 
@@ -128,7 +128,7 @@ ALTER DATABASE myapp
 ### Cross-References
 
 - See [CREATE DATABASE](#create-database) for creating databases
-- See [SHOW CREATE DATABASE](10_session_show_set.md#show-create-database) to view database definition
+- See [SHOW CREATE DATABASE](language-guides-mysql-10_session_show_set#show-create-database) to view database definition
 
 ---
 
@@ -180,7 +180,7 @@ DROP SCHEMA IF EXISTS myapp;
 ### Cross-References
 
 - See [CREATE DATABASE](#create-database) for creating databases
-- See [SHOW DATABASES](10_session_show_set.md#show-databases) for listing databases
+- See [SHOW DATABASES](language-guides-mysql-10_session_show_set#show-databases) for listing databases
 
 ---
 
@@ -213,7 +213,7 @@ SHOW SCHEMAS;
 
 ### Cross-References
 
-- See [PostgreSQL documentation](../postgresql/01_databases_and_schemas.md) for PostgreSQL's different schema model
+- See [PostgreSQL documentation](language-guides-postgresql-01_databases_and_schemas) for PostgreSQL's different schema model
 
 ---
 

@@ -2,7 +2,7 @@
 
 Firebird SQL interactive shell for ScratchBird.
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 

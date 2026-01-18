@@ -10,5 +10,5 @@ A minimal end-to-end flow:
 4. Query results
 
 See:
-- [Getting Started](../Getting-Started.md)
-- [Language Guides](../language-guides/README.md)
+- [Getting Started](Getting-Started)
+- [Language Guides](language-guides)

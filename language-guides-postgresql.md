@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # PostgreSQL Emulation SQL Surface
 
@@ -24,20 +24,20 @@ Sources:
   `ScratchBird/docs/audit/30_operator_matrix_by_dialect_actual.md`
 
 ## Files
-- [01_databases_and_schemas](01_databases_and_schemas.md)
-- [02_tables_and_constraints](02_tables_and_constraints.md)
-- [03_indexes_views_sequences](03_indexes_views_sequences.md)
-- [04_types_and_domains](04_types_and_domains.md)
-- [05_programmable_sql](05_programmable_sql.md)
-- [06_dml_select](06_dml_select.md)
-- [07_dml_modification](07_dml_modification.md)
-- [08_transactions](08_transactions.md)
-- [09_security_dcl](09_security_dcl.md)
-- [10_session_show_set](10_session_show_set.md)
-- [11_utilities](11_utilities.md)
-- [12_operators](12_operators.md)
-- [13_system_catalog](13_system_catalog.md)
-- [14_functions](14_functions.md)
+- [01_databases_and_schemas](language-guides-postgresql-01_databases_and_schemas)
+- [02_tables_and_constraints](language-guides-postgresql-02_tables_and_constraints)
+- [03_indexes_views_sequences](language-guides-postgresql-03_indexes_views_sequences)
+- [04_types_and_domains](language-guides-postgresql-04_types_and_domains)
+- [05_programmable_sql](language-guides-postgresql-05_programmable_sql)
+- [06_dml_select](language-guides-postgresql-06_dml_select)
+- [07_dml_modification](language-guides-postgresql-07_dml_modification)
+- [08_transactions](language-guides-postgresql-08_transactions)
+- [09_security_dcl](language-guides-postgresql-09_security_dcl)
+- [10_session_show_set](language-guides-postgresql-10_session_show_set)
+- [11_utilities](language-guides-postgresql-11_utilities)
+- [12_operators](language-guides-postgresql-12_operators)
+- [13_system_catalog](language-guides-postgresql-13_system_catalog)
+- [14_functions](language-guides-postgresql-14_functions)
 
 Notes:
 - Many PostgreSQL statements parse but emit bytecode layouts that do not match

@@ -4,7 +4,7 @@ Server administration utility.
 
 **Status:** Planned/placeholder (no standalone binary in current tree).
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 
@@ -420,6 +420,6 @@ sb_admin kill 1001 --force
 
 ## See Also
 
-- [Monitoring](../admin/monitoring.md)
-- [Troubleshooting](../admin/troubleshooting.md)
-- [sb_server](sb-server.md)
+- [Monitoring](admin-monitoring)
+- [Troubleshooting](admin-troubleshooting)
+- [sb_server](cli-tools-sb-server)

@@ -5,13 +5,13 @@
 
 Feature-focused guides:
 
-- [Transactions](Transactions.md)
-- [Sequences](Sequences.md)
-- [Indexes](Indexes.md)
-- [Triggers](Triggers.md)
-- [Trigger Cheat Sheet](Trigger-Cheat-Sheet.md)
-- [Procedures](Procedures.md)
-- [Security](Security.md)
-- [Backup and Restore](Backup-Restore.md)
-- [Performance Tuning](Performance-Tuning.md)
-- [Vector Search](Vector-Search.md)
+- [Transactions](user-guides-Transactions)
+- [Sequences](user-guides-Sequences)
+- [Indexes](user-guides-Indexes)
+- [Triggers](user-guides-Triggers)
+- [Trigger Cheat Sheet](user-guides-Trigger-Cheat-Sheet)
+- [Procedures](user-guides-Procedures)
+- [Security](user-guides-Security)
+- [Backup and Restore](user-guides-Backup-Restore)
+- [Performance Tuning](user-guides-Performance-Tuning)
+- [Vector Search](user-guides-Vector-Search)

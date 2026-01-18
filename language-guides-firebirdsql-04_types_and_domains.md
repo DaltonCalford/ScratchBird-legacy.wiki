@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # Firebird SQL - Data Types and Domains
 
@@ -259,7 +259,7 @@ See "Known Limitations" for details.
 
 - [ALTER DOMAIN](#alter-domain) - Modify domain properties
 - [DROP DOMAIN](#drop-domain) - Remove a domain
-- [CREATE TABLE](02_tables_and_constraints.md#create-table) - Use domains in table definitions
+- [CREATE TABLE](language-guides-firebirdsql-02_tables_and_constraints#create-table) - Use domains in table definitions
 
 ---
 

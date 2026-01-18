@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # PostgreSQL Types and Domains
 
@@ -620,8 +620,8 @@ TIMESTAMP[][]    -- Multi-dimensional array
 ## See Also
 
 ### Related Documentation
-- [Tables and Constraints](02_tables_and_constraints.md)
-- [Programmable SQL](05_programmable_sql.md)
+- [Tables and Constraints](language-guides-postgresql-02_tables_and_constraints)
+- [Programmable SQL](language-guides-postgresql-05_programmable_sql)
 
 ### Specifications
 - `/docs/specifications/parser/POSTGRESQL_PARSER_SPECIFICATION.md`

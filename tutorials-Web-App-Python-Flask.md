@@ -9,4 +9,4 @@ Outline:
 3. Run basic CRUD operations.
 
 See:
-- [Python Driver](../drivers/Python.md)
+- [Python Driver](drivers-Python)

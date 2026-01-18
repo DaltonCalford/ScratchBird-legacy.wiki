@@ -1,4 +1,4 @@
-[Back to Home](../Home.md)
+[Back to Home](Home)
 
 # Language Guides
 
@@ -8,10 +8,10 @@ includes implementation status notes.
 
 ## Dialects
 
-- [ScratchBird Native (V2)](native/README.md)
-- [Firebird SQL Emulation](firebirdsql/README.md)
-- [PostgreSQL Emulation](postgresql/README.md)
-- [MySQL Emulation](mysql/README.md)
+- [ScratchBird Native (V2)](language-guides-native)
+- [Firebird SQL Emulation](language-guides-firebirdsql)
+- [PostgreSQL Emulation](language-guides-postgresql)
+- [MySQL Emulation](language-guides-mysql)
 
 Authoritative source files for these guides:
 - `../../docs/audit/languages/`

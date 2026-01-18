@@ -2,7 +2,7 @@
 
 Interactive SQL shell for ScratchBird.
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 
@@ -382,6 +382,6 @@ SELECT * FROM slow_query;
 
 ## See Also
 
-- [First Connection](../getting-started/first-connection.md)
-- [Basic SQL](../getting-started/basic-sql.md)
-- [psql Compatibility](../connectivity/postgresql-clients.md)
+- [First Connection](getting-started-first-connection)
+- [Basic SQL](getting-started-basic-sql)
+- [psql Compatibility](connectivity-postgresql-clients)

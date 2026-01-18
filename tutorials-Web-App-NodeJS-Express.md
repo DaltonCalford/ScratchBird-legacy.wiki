@@ -9,4 +9,4 @@ Outline:
 3. Add CRUD routes and error handling.
 
 See:
-- [Node.js/TypeScript](../drivers/NodeJS-TypeScript.md)
+- [Node.js/TypeScript](drivers-NodeJS-TypeScript)

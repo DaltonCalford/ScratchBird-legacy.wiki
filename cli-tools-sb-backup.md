@@ -2,7 +2,7 @@
 
 Database backup and restore utility.
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 
@@ -336,6 +336,6 @@ sb_backup verify backup.sbdb
 
 ## See Also
 
-- [Backup and Restore Guide](../admin/backup-restore.md)
-- [sb_verify](sb-verify.md)
-- [Automation](../admin/monitoring.md)
+- [Backup and Restore Guide](admin-backup-restore)
+- [sb_verify](cli-tools-sb-verify)
+- [Automation](admin-monitoring)

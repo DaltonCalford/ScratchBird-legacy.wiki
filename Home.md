@@ -12,31 +12,31 @@
 ## Quick Links
 
 ### 🚀 Getting Started
-- [**Getting Started Guide**](Getting-Started.md) - Quick start in < 5 minutes
-- [Installation Guides](installation/README.md) - Platform-specific installation
-- [Docker Quick Start](installation/Docker.md) - Fastest way to try ScratchBird
+- [**Getting Started Guide**](Getting-Started) - Quick start in < 5 minutes
+- [Installation Guides](installation) - Platform-specific installation
+- [Docker Quick Start](installation-Docker) - Fastest way to try ScratchBird
 
 ### 📚 Documentation
-- [Developers Guide](developer-guide/README.md) - Architecture and specs map
-- [Command Line Tools](cli-tools/README.md) - CLI reference and commands
-- [Language Guides](language-guides/README.md) - Dialect-specific SQL guides
-- [User Guides](user-guides/README.md) - Feature documentation
-- [Tutorials](tutorials/README.md) - Step-by-step learning
+- [Developers Guide](developer-guide) - Architecture and specs map
+- [Command Line Tools](cli-tools) - CLI reference and commands
+- [Language Guides](language-guides) - Dialect-specific SQL guides
+- [User Guides](user-guides) - Feature documentation
+- [Tutorials](tutorials) - Step-by-step learning
 
 ### 💻 Language Drivers
-- [Python](drivers/Python.md) - PEP 249 DB-API, SQLAlchemy, Pandas
-- [Node.js/TypeScript](drivers/NodeJS-TypeScript.md) - Promise-based, Prisma
-- [Java JDBC](drivers/Java-JDBC.md) - JDBC 4.2+, Hibernate, Spring
-- [C#/.NET](drivers/CSharp-DotNet.md) - ADO.NET, Entity Framework Core
-- [Go](drivers/Go.md) - database/sql, GORM, sqlx
-- [PHP](drivers/PHP.md) - PDO, mysqli, WordPress
-- [Pascal/Delphi](drivers/Pascal-Delphi.md) - FireDAC, IBX, Zeos, Lazarus
+- [Python](drivers-Python) - PEP 249 DB-API, SQLAlchemy, Pandas
+- [Node.js/TypeScript](drivers-NodeJS-TypeScript) - Promise-based, Prisma
+- [Java JDBC](drivers-Java-JDBC) - JDBC 4.2+, Hibernate, Spring
+- [C#/.NET](drivers-CSharp-DotNet) - ADO.NET, Entity Framework Core
+- [Go](drivers-Go) - database/sql, GORM, sqlx
+- [PHP](drivers-PHP) - PDO, mysqli, WordPress
+- [Pascal/Delphi](drivers-Pascal-Delphi) - FireDAC, IBX, Zeos, Lazarus
 
 ### 🔄 Migration Guides
-- [From Firebird](migration/From-Firebird.md) - **Critical for MGA users**
-- [From PostgreSQL](migration/From-PostgreSQL.md)
-- [From MySQL](migration/From-MySQL.md)
-- [Migration Checklist](migration/Migration-Checklist.md)
+- [From Firebird](migration-From-Firebird) - **Critical for MGA users**
+- [From PostgreSQL](migration-From-PostgreSQL)
+- [From MySQL](migration-From-MySQL)
+- [Migration Checklist](migration-Migration-Checklist)
 
 ---
 
@@ -128,18 +128,18 @@ psql -h localhost -p 5432 -U scratchbird -d mydb
 
 ### Platform-Specific Installation
 
-- [**Linux**](installation/Linux.md) - DEB, RPM, AppImage
-- [**Windows**](installation/Windows.md) - MSI installer
-- [**macOS**](installation/macOS.md) - Homebrew, DMG
-- [**Docker**](installation/Docker.md) - Container deployment
-- [**Kubernetes**](installation/Kubernetes.md) - Cloud-native deployment
+- [**Linux**](installation-Linux) - DEB, RPM, AppImage
+- [**Windows**](installation-Windows) - MSI installer
+- [**macOS**](installation-macOS) - Homebrew, DMG
+- [**Docker**](installation-Docker) - Container deployment
+- [**Kubernetes**](installation-Kubernetes) - Cloud-native deployment
 
 ---
 
 ## First Steps
 
 ### 1. Install ScratchBird
-Choose your platform from the [installation guides](installation/README.md).
+Choose your platform from the [installation guides](installation).
 
 ### 2. Connect to Database
 Use a native ScratchBird client or a dialect client:
@@ -175,10 +175,10 @@ SELECT * FROM users;
 
 ### 4. Explore Features
 
-- [**Transactions**](user-guides/Transactions.md) - Learn MGA transaction model
-- [**Indexes**](user-guides/Indexes.md) - Optimize query performance
-- [**Vector Search**](user-guides/Vector-Search.md) - Implement semantic search
-- [**Security**](user-guides/Security.md) - Set up authentication and RLS
+- [**Transactions**](user-guides-Transactions) - Learn MGA transaction model
+- [**Indexes**](user-guides-Indexes) - Optimize query performance
+- [**Vector Search**](user-guides-Vector-Search) - Implement semantic search
+- [**Security**](user-guides-Security) - Set up authentication and RLS
 
 ---
 
@@ -188,13 +188,13 @@ ScratchBird supports all major programming languages:
 
 | Language | Driver | ORM Support | Status |
 |----------|--------|-------------|--------|
-| **Python** | [scratchbird](drivers/Python.md) | SQLAlchemy, Django | ✅ Beta |
-| **Node.js** | [scratchbird](drivers/NodeJS-TypeScript.md) | Prisma, TypeORM | ✅ Beta |
-| **Java** | [JDBC](drivers/Java-JDBC.md) | Hibernate, JPA | ✅ Beta |
-| **C#/.NET** | [ADO.NET](drivers/CSharp-DotNet.md) | EF Core | ✅ Beta |
-| **Go** | [database/sql](drivers/Go.md) | GORM, sqlx | ✅ Beta |
-| **PHP** | [PDO](drivers/PHP.md) | Laravel, WordPress | ✅ Beta |
-| **Pascal/Delphi** | [FireDAC](drivers/Pascal-Delphi.md) | IBX, Zeos | ✅ Beta |
+| **Python** | [scratchbird](drivers-Python) | SQLAlchemy, Django | ✅ Beta |
+| **Node.js** | [scratchbird](drivers-NodeJS-TypeScript) | Prisma, TypeORM | ✅ Beta |
+| **Java** | [JDBC](drivers-Java-JDBC) | Hibernate, JPA | ✅ Beta |
+| **C#/.NET** | [ADO.NET](drivers-CSharp-DotNet) | EF Core | ✅ Beta |
+| **Go** | [database/sql](drivers-Go) | GORM, sqlx | ✅ Beta |
+| **PHP** | [PDO](drivers-PHP) | Laravel, WordPress | ✅ Beta |
+| **Pascal/Delphi** | [FireDAC](drivers-Pascal-Delphi) | IBX, Zeos | ✅ Beta |
 
 ---
 
@@ -203,16 +203,16 @@ ScratchBird supports all major programming languages:
 ### Migrating to ScratchBird
 
 **From Firebird:** ScratchBird implements the same MGA transaction model, making migration straightforward.
-- [Firebird Migration Guide](migration/From-Firebird.md) ⭐
-- [FireDAC/IBX Migration](drivers/Pascal-Delphi.md)
+- [Firebird Migration Guide](migration-From-Firebird) ⭐
+- [FireDAC/IBX Migration](drivers-Pascal-Delphi)
 
 **From PostgreSQL:** Use PostgreSQL wire protocol compatibility.
-- [PostgreSQL Migration Guide](migration/From-PostgreSQL.md)
-- [pg_dump/restore workflow](migration/From-PostgreSQL.md#data-migration)
+- [PostgreSQL Migration Guide](migration-From-PostgreSQL)
+- [pg_dump/restore workflow](migration-From-PostgreSQL#data-migration)
 
 **From MySQL:** SQL dialect compatibility layer.
-- [MySQL Migration Guide](migration/From-MySQL.md)
-- [WordPress Migration](applications/WordPress.md)
+- [MySQL Migration Guide](migration-From-MySQL)
+- [WordPress Migration](applications-WordPress)
 
 ---
 
@@ -230,7 +230,7 @@ ScratchBird supports all major programming languages:
 - **Report Bugs:** [GitHub Issues](#)
 - **Suggest Features:** [Feature Requests](#)
 - **Improve Docs:** [Edit this wiki](#)
-- **Write Code:** [Contributing Guide](Contributing.md)
+- **Write Code:** [Contributing Guide](Contributing)
 
 ### Resources
 
@@ -288,7 +288,7 @@ ScratchBird is open-source software licensed under [LICENSE_TYPE].
 
 ---
 
-**Welcome to ScratchBird!** Start with the [Getting Started Guide](Getting-Started.md) →
+**Welcome to ScratchBird!** Start with the [Getting Started Guide](Getting-Started) →
 
 ---
 

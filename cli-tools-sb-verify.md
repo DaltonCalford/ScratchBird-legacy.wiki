@@ -2,7 +2,7 @@
 
 Database verification utility.
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 
@@ -315,6 +315,6 @@ sb_verify mydb --all --repair
 
 ## See Also
 
-- [sb_backup](sb-backup.md)
-- [Troubleshooting](../admin/troubleshooting.md)
-- [Monitoring](../admin/monitoring.md)
+- [sb_backup](cli-tools-sb-backup)
+- [Troubleshooting](admin-troubleshooting)
+- [Monitoring](admin-monitoring)

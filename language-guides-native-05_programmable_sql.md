@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # Native V2 SQL - Programmable SQL (PSQL)
 
@@ -275,7 +275,7 @@ END
 - Firebird-style trigger syntax planned
 - Spec reference: `/docs/specifications/ddl/DDL_TRIGGERS.md`
 
-Trigger quick reference: [Trigger Cheat Sheet](../../user-guides/Trigger-Cheat-Sheet.md)
+Trigger quick reference: [Trigger Cheat Sheet](user-guides-Trigger-Cheat-Sheet)
 
 ---
 

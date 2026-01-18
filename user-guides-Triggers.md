@@ -7,7 +7,7 @@ Triggers are database callbacks that fire automatically on DML, DDL, or session
 events. They are compiled to SBLR and executed by the engine with full security
 checks.
 
-Quick reference: [Trigger Cheat Sheet](Trigger-Cheat-Sheet.md)
+Quick reference: [Trigger Cheat Sheet](user-guides-Trigger-Cheat-Sheet)
 
 ## Trigger types
 

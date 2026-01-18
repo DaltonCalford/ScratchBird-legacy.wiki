@@ -5,12 +5,12 @@
 
 Choose a platform-specific guide:
 
-- [Docker](Docker.md)
-- [Linux](Linux.md)
-- [Windows](Windows.md)
-- [macOS](macOS.md)
-- [Kubernetes](Kubernetes.md)
-- [AppImage](AppImage.md)
-- [DEB Package](DEB-Package.md)
-- [RPM Package](RPM-Package.md)
-- [Homebrew](Homebrew.md)
+- [Docker](installation-Docker)
+- [Linux](installation-Linux)
+- [Windows](installation-Windows)
+- [macOS](installation-macOS)
+- [Kubernetes](installation-Kubernetes)
+- [AppImage](installation-AppImage)
+- [DEB Package](installation-DEB-Package)
+- [RPM Package](installation-RPM-Package)
+- [Homebrew](installation-Homebrew)

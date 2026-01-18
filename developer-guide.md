@@ -16,15 +16,15 @@
 
 ## Guide Sections
 
-- [Architecture](Architecture.md)
-- [Core Engine](Core-Engine.md)
-- [Storage](Storage.md)
-- [Transactions (MGA)](Transactions.md)
-- [SBLR and BLR Mapping](SBLR.md)
-- [Parsers and Emulation](Parsers.md)
-- [Network and Listeners](Network-Listeners.md)
-- [Security](Security.md)
-- [Testing and Audit](Testing-and-Audit.md)
+- [Architecture](developer-guide-Architecture)
+- [Core Engine](developer-guide-Core-Engine)
+- [Storage](developer-guide-Storage)
+- [Transactions (MGA)](developer-guide-Transactions)
+- [SBLR and BLR Mapping](developer-guide-SBLR)
+- [Parsers and Emulation](developer-guide-Parsers)
+- [Network and Listeners](developer-guide-Network-Listeners)
+- [Security](developer-guide-Security)
+- [Testing and Audit](developer-guide-Testing-and-Audit)
 
 ---
 

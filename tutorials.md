@@ -5,10 +5,10 @@
 
 Step-by-step learning paths:
 
-- [First Application](First-Application.md)
-- [Python Flask App](Web-App-Python-Flask.md)
-- [Node.js Express App](Web-App-NodeJS-Express.md)
-- [Delphi Desktop App](Desktop-App-Delphi.md)
-- [REST API Design](REST-API-Design.md)
-- [Data Migration Project](Data-Migration-Project.md)
-- [Docker Deployment](Docker-Deployment.md)
+- [First Application](tutorials-First-Application)
+- [Python Flask App](tutorials-Web-App-Python-Flask)
+- [Node.js Express App](tutorials-Web-App-NodeJS-Express)
+- [Delphi Desktop App](tutorials-Desktop-App-Delphi)
+- [REST API Design](tutorials-REST-API-Design)
+- [Data Migration Project](tutorials-Data-Migration-Project)
+- [Docker Deployment](tutorials-Docker-Deployment)

@@ -27,4 +27,4 @@ in Alpha.
 
 ## Where is the authoritative spec?
 See `docs/specifications/README.md` and the Developers Guide:
-- [Developers Guide](developer-guide/README.md)
+- [Developers Guide](developer-guide)

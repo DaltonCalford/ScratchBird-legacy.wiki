@@ -9,10 +9,10 @@ emulated protocol listeners.
 ## 1) Install or Build
 
 Choose a platform guide:
-- [Docker](installation/Docker.md)
-- [Linux](installation/Linux.md)
-- [Windows](installation/Windows.md)
-- [macOS](installation/macOS.md)
+- [Docker](installation-Docker)
+- [Linux](installation-Linux)
+- [Windows](installation-Windows)
+- [macOS](installation-macOS)
 
 ## 2) Start the Server
 
@@ -53,6 +53,6 @@ SELECT * FROM users;
 
 ## Next Steps
 
-- [Language Guides](language-guides/README.md)
-- [Command Line Tools](cli-tools/README.md)
-- [Developers Guide](developer-guide/README.md)
+- [Language Guides](language-guides)
+- [Command Line Tools](cli-tools)
+- [Developers Guide](developer-guide)

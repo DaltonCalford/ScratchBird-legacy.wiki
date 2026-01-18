@@ -23,6 +23,6 @@ docker run -d \
 
 ## References
 
-- [Docker Install](../installation/Docker.md)
-- [Server CLI](../cli-tools/sb-server.md)
-- [Configuration](../configuration/sb_server.conf.md)
+- [Docker Install](installation-Docker)
+- [Server CLI](cli-tools-sb-server)
+- [Configuration](configuration-sb_server.conf)

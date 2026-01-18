@@ -2,7 +2,7 @@
 
 ScratchBird database server daemon.
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 
@@ -266,6 +266,6 @@ ps aux | grep sb_server
 
 ## See Also
 
-- [Configuration Reference](../configuration/sb_server.conf.md)
-- [sb_isql](sb-isql.md)
-- [Monitoring](../admin/monitoring.md)
+- [Configuration Reference](configuration-sb_server.conf)
+- [sb_isql](cli-tools-sb-isql)
+- [Monitoring](admin-monitoring)

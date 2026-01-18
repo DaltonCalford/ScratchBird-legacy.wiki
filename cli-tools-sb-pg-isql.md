@@ -2,7 +2,7 @@
 
 PostgreSQL wire protocol shell for ScratchBird emulation.
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 

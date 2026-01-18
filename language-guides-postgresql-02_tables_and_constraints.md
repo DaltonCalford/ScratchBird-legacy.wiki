@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # PostgreSQL Tables and Constraints
 
@@ -320,7 +320,7 @@ CREATE TABLE events_p3 PARTITION OF events
 - [ALTER TABLE](#alter-table)
 - [DROP TABLE](#drop-table)
 - [TRUNCATE TABLE](#truncate-table)
-- [CREATE INDEX](03_indexes_views_sequences.md)
+- [CREATE INDEX](language-guides-postgresql-03_indexes_views_sequences)
 
 ---
 
@@ -666,7 +666,7 @@ COMMIT;
 
 ### Related Statements
 
-- [DELETE](07_dml_modification.md#delete)
+- [DELETE](language-guides-postgresql-07_dml_modification#delete)
 - [DROP TABLE](#drop-table)
 
 ---
@@ -978,9 +978,9 @@ CONSTRAINT fk1 FOREIGN KEY (user_id) REFERENCES users(id)
 ## See Also
 
 ### Related Documentation
-- [Indexes, Views, Sequences](03_indexes_views_sequences.md)
-- [Types and Domains](04_types_and_domains.md)
-- [DML Modification](07_dml_modification.md)
+- [Indexes, Views, Sequences](language-guides-postgresql-03_indexes_views_sequences)
+- [Types and Domains](language-guides-postgresql-04_types_and_domains)
+- [DML Modification](language-guides-postgresql-07_dml_modification)
 
 ### Specifications
 - `/docs/specifications/parser/POSTGRESQL_PARSER_SPECIFICATION.md`

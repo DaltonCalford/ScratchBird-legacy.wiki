@@ -2,7 +2,7 @@
 
 Security management utility.
 
-[Back to CLI Tools](README.md) | [Back to Home](../Home.md)
+[Back to CLI Tools](cli-tools) | [Back to Home](Home)
 
 ---
 
@@ -348,6 +348,6 @@ sb_security drop-user olduser --force
 
 ## See Also
 
-- [User Management](../admin/user-management.md)
-- [Security Guide](../admin/security.md)
-- [Authentication](../configuration/hba.conf.md)
+- [User Management](admin-user-management)
+- [Security Guide](admin-security)
+- [Authentication](configuration-hba.conf)

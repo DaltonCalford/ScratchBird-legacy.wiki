@@ -1,4 +1,4 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+[Back to Language Guides](language-guides) | [Back to Home](Home)
 
 # MySQL Tables and Constraints
 
@@ -294,10 +294,10 @@ CREATE TABLE constrained (
 
 ### Cross-References
 
-- See [Data Types](04_types_and_domains.md) for available column types
+- See [Data Types](language-guides-mysql-04_types_and_domains) for available column types
 - See [ALTER TABLE](#alter-table) for modifying table structure
 - See [DROP TABLE](#drop-table) for removing tables
-- See [SHOW CREATE TABLE](10_session_show_set.md#show-create-table) to view table definition
+- See [SHOW CREATE TABLE](language-guides-mysql-10_session_show_set#show-create-table) to view table definition
 
 ---
 
@@ -345,7 +345,7 @@ Other common `ALTER TABLE` operations are not yet supported:
 ### Cross-References
 
 - See [CREATE TABLE](#create-table) for table creation
-- See [SHOW CREATE TABLE](10_session_show_set.md#show-create-table) to verify table structure
+- See [SHOW CREATE TABLE](language-guides-mysql-10_session_show_set#show-create-table) to verify table structure
 
 ---
 
@@ -451,7 +451,7 @@ TRUNCATE logs;
 
 ### Cross-References
 
-- See [DELETE](07_dml_modification.md#delete) for conditional row deletion
+- See [DELETE](language-guides-mysql-07_dml_modification#delete) for conditional row deletion
 - See [DROP TABLE](#drop-table) for removing the table entirely
 
 ---

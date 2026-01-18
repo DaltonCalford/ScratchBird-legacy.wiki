@@ -9,4 +9,4 @@ Outline:
 3. Validate emulated catalog behavior.
 
 See:
-- [Pascal/Delphi](../drivers/Pascal-Delphi.md)
+- [Pascal/Delphi](drivers-Pascal-Delphi)
