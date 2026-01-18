@@ -1,4 +1,4 @@
-![ScratchBird Logo](../images/logos/TransparentScratchBirdLogoHeader.png)
+![ScratchBird Logo](images/logos/TransparentScratchBirdLogoHeader.png)
 
 # Welcome to ScratchBird Wiki
 
