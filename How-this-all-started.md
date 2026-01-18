@@ -32,12 +32,14 @@ That gave me a mission: pull down Firebird 6, map the code, and finally learn it
 
 ## Why "ScratchBird"
 
-I created a new project name for two reasons:
+I called it **ScratchBird** because that is exactly how I work when I am learning something new: I start with scratch code. It is rough, disposable, and never meant for production. It is where I prove to myself that I really understand the moving parts.
 
-- To avoid confusion with the real Firebird project.
-- To give myself a safe sandbox while I shook the rust off my C++ skills.
+This project is one big scratchpad. I wanted the name to say two things at once:
 
-The name also reflects a 25-year itch to make Firebird do things I always wished it could. The goal was not to replace Firebird, but to explore what it could become if I had a clean place to experiment.
+- **Homage** to Firebird and the database that started this whole obsession.
+- **Clear separation** that this is not Firebird, and it should never be mistaken for it.
+
+I also have a 25-year itch to make Firebird do things I always wished it could. The goal is not to replace it, but to explore ideas in a clean sandbox and, if I am lucky, see some of those ideas make their way back to the original project.
 
 With AI handling the heavy lifting, the initial migration took about a week instead of months, and I got a clean compile. That was the start of ScratchBird, and it gave me confidence that this approach could work.
 
