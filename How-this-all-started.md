@@ -1,20 +1,30 @@
 # How this all started
 
-This page explains why ScratchBird exists and why the project is built the way it is.
+This page explains why ScratchBird exists and why I chose to build it the way it is.
 
 ---
 
+> **Timeline (high level)**
+> - **1995** - Interbase ships with Delphi and Borland tools; I start using it daily.
+> - **AI breakthrough era** - Layoff + new AI coding tools; I use them to learn Python.
+> - **Firebird 6 deep dive** - I ask AI to map the codebase and compare code vs comments.
+> - **ScratchBird born** - One-week migration to a renamed project; clean compile.
+> - **First feature win** - Linux trusted authentication based on the Windows code.
+> - **Guardrails moment** - A risky remote-query experiment proves AI needs strict constraints.
+> - **Dec 2025** - Codex joins Claude, Gemini-cli, and Ollama in the verification loop.
+> - **Reset and rebuild** - Old work archived; specs-first development becomes the rule.
+
 ## The long relationship with Firebird
 
-I first met Firebird (then Interbase) in 1995. It shipped with Delphi and the Borland tools I was using. It was stable, fast, reliable, and everything fit in a single file, so it was easy to manage. When it went open-source I wanted to contribute, but the codebase felt like a maze: C-to-C++ migrations, many authors, and hidden complexity that made even small changes risky.
+I first met Firebird (then Interbase) in 1995. It shipped with Delphi and the Borland tools I was using. It was stable, fast, and single-file, which made it easy to manage. When it went open-source I wanted to contribute, but the codebase felt like a maze of C-to-C++ migrations, many authors, and hidden complexity.
 
-For years I admired it from a distance.
+For years I admired it from a distance and told myself I would eventually figure it out.
 
 ---
 
 ## The catalyst
 
-Two things changed everything at once: I was laid off, and AI coding tools like Gemini and Claude were suddenly good enough to be useful. I used them to learn Python, and that experience showed me a new path: AI could be my translator and guide through a huge, unfamiliar system.
+Two things changed everything at once: I was laid off, and AI coding tools like Gemini and Claude were suddenly good enough to be useful. I used them to learn Python, and that showed me a new path: AI could be my translator and guide through a huge, unfamiliar system.
 
 That gave me a mission: pull down Firebird 6, map the code, and finally learn it well enough to contribute.
 
@@ -35,15 +45,15 @@ With AI handling the heavy lifting, the initial migration took about a week inst
 
 ## When the refactor hit the wall
 
-Not long after those first articles, it became obvious that the AIs of the time could not safely refactor the original codebase. Firebird had custom tools, unique solutions, and decades of C-to-C++ history, and the models did not understand the full picture.
+Not long after those first articles, it became obvious that the AIs of the time could not safely refactor the original codebase. Firebird had custom tools, unique solutions, and decades of C-to-C++ history, and the models did not understand the full picture. I could see them guessing.
 
-I had to decide whether to keep wrestling with that reality. The decision was simple: AI was good (not perfect) and getting better all the time, but it needed a new approach.
+I had to decide whether to keep wrestling with that reality. I chose to keep going, but with a new approach: AI was good (not perfect), so it needed a strict process.
 
 ---
 
 ## Early wins and hard lessons
 
-My first task was small: bring trusted authentication to Linux, using the Windows implementation as the template. AI helped me research, code, and document it, and a two-day task became a few hours.
+My first task was small: bring trusted authentication to Linux by following the Windows implementation. AI helped me research, code, and document it, and a two-day task became a few hours. That felt like a breakthrough.
 
 The next task was ambitious: remote database query support. I gave the AI a big idea and too much freedom. It changed code all over the project, invented APIs, and produced something unsafe and non-standard.
 
@@ -53,9 +63,9 @@ That failure taught the most important lesson of this project: AI needs guardrai
 
 ## Building the guardrails
 
-When I started, AI did not have features that are now standard (like skills). The context window was small, and when the model did not know how to do something, it would cheerfully keep going and waste time on the wrong work.
+When I started, AI did not have features that are now standard (like skills). The context window was small, and when a model did not know how to do something, it would keep going and waste time on the wrong work.
 
-So I treated AI like any other programming language: define the goals, compile the specifications, produce structural plans, build processes, and make sure I had ways to detect when the AI was wrong.
+So I treated AI like any other programming language: define goals, compile specifications, build plans, create processes, and make sure I had ways to detect when the AI was wrong.
 
 The core pattern became cross-checking:
 
