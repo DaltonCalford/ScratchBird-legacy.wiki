@@ -28,7 +28,7 @@ Two things changed everything at once: I was laid off, and AI coding tools like 
 
 That gave me a mission: pull down Firebird 6, map the code, and finally learn it well enough to contribute. I wanted a clear map before touching anything, not another blind refactor. The goal was understanding first.
 
-I also started documenting the journey on LinkedIn. Part of it was to learn how that platform works, and part of it was the reality of a job search. Each article linked back to the project and helped me stay honest about what was real progress versus wishful thinking.
+I also started documenting the journey on LinkedIn. Part of it was to learn how that platform works, and part of it was the reality of a job search. Each article linked back to the project and helped me stay honest about what was real progress versus wishful thinking. I may write a follow-up article once the next phase settles.
 
 ---
 
