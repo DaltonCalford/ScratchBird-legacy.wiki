@@ -1,6 +1,6 @@
 # ScratchBird Feature Comparison
 
-This page is a high-level comparison of ScratchBird against other engines. It focuses on capability and intent, not marketing. ScratchBird status is based on current project plans and specs.
+This page is a high-level comparison of ScratchBird against other engines. It focuses on capability and intent, not marketing. ScratchBird status is based on current source code and project plans.
 
 ScratchBird status legend:
 - Implemented (Alpha) - available in the Alpha core
@@ -29,10 +29,10 @@ Notes:
 | Feature | ScratchBird status | Oracle | SQL Server | MySQL | PostgreSQL | Firebird | SQL Standard |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Engine uses bytecode IR (SBLR / BLR) | Implemented (Alpha) - SBLR | Yes | Yes | Partial | Yes | Yes (BLR) | No |
-| Stored procedures | In progress (Alpha) | Yes | Yes | Yes | Yes | Yes | Optional (SQL/PSM) |
-| Triggers | In progress (Alpha) | Yes | Yes | Yes | Yes | Yes | Optional |
-| Views | In progress (Alpha) | Yes | Yes | Yes | Yes | Yes | Yes |
-| SQL dialect emulation (multi-parser) | In progress (Alpha) | No | No | No | No | No | Not applicable |
+| Stored procedures | Implemented (Alpha) | Yes | Yes | Yes | Yes | Yes | Optional (SQL/PSM) |
+| Triggers | Implemented (Alpha) | Yes | Yes | Yes | Yes | Yes | Optional |
+| Views | Implemented (Alpha) | Yes | Yes | Yes | Yes | Yes | Yes |
+| SQL dialect emulation (multi-parser) | Implemented (Alpha) | No | No | No | No | No | Not applicable |
 | Wire protocol emulation | In progress (Alpha) | No | No | No | No | No | Not applicable |
 | Native compilation of procedures | Planned (Beta) | Yes | Yes | Partial | Partial (JIT/LLVM) | Partial | No |
 
@@ -42,9 +42,9 @@ Notes:
 
 | Feature | ScratchBird status | Oracle | SQL Server | MySQL | PostgreSQL | Firebird | SQL Standard |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Recursive multi-level schemas | In progress (Alpha) | No | No | No | No | No | No |
-| Multi-dialect catalog mapping | In progress (Alpha) | No | No | No | No | No | Not applicable |
-| Emulated system catalogs per dialect | In progress (Alpha) | No | No | No | No | No | Not applicable |
+| Recursive multi-level schemas | Implemented (Alpha) | No | No | No | No | No | No |
+| Multi-dialect catalog mapping | Implemented (Alpha) | No | No | No | No | No | Not applicable |
+| Emulated system catalogs per dialect | Implemented (Alpha) | No | No | No | No | No | Not applicable |
 
 ---
 
@@ -53,9 +53,9 @@ Notes:
 | Feature | ScratchBird status | Oracle | SQL Server | MySQL | PostgreSQL | Firebird | SQL Standard |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Replication | Planned (Beta) | Yes | Yes | Yes | Yes | External | No |
-| Point-in-time recovery | Planned (Beta) | Yes | Yes | Yes | Yes | External | No |
+| Point-in-time recovery | In progress (Alpha) | Yes | Yes | Yes | Yes | External | No |
 | Clustering / HA | Planned (Beta) | Yes | Yes | Yes | External | External | No |
-| Backup and restore tooling | Planned (Beta) | Yes | Yes | Yes | Yes | Yes | No |
+| Backup and restore tooling | Implemented (Alpha) | Yes | Yes | Yes | Yes | Yes | No |
 
 ---
 
@@ -63,6 +63,6 @@ Notes:
 
 | Feature | ScratchBird status | Oracle | SQL Server | MySQL | PostgreSQL | Firebird | SQL Standard |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| JSON type and functions | In progress (Alpha) | Yes | Partial | Yes | Yes | Partial | Optional |
-| Vector search | In progress (Alpha) | Varies | Varies | Varies | Varies (extensions) | No | No |
-| Spatial types | Planned (Beta) | Yes | Yes | Yes | Yes (PostGIS) | External | Optional |
+| JSON type and functions | Implemented (Alpha) | Yes | Partial | Yes | Yes | Partial | Optional |
+| Vector search | Implemented (Alpha) | Varies | Varies | Varies | Varies (extensions) | No | No |
+| Spatial types | Implemented (Alpha) | Yes | Yes | Yes | Yes (PostGIS) | External | Optional |
