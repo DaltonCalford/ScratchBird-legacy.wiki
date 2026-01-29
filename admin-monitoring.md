@@ -1,7 +1,6 @@
 # Monitoring
 
-**Status:** Alpha documentation
-**Last Updated:** 2026-01-19
+**Last Updated:** 2026-01-28
 
 ---
 
@@ -39,6 +38,20 @@ SELECT * FROM pg_stat_user_indexes;
 
 -- Background writer statistics
 SELECT * FROM pg_stat_bgwriter;
+```
+
+### SHOW METRICS
+
+The server can emit core metrics directly:
+
+```sql
+SHOW METRICS;
+```
+
+Or via the CLI:
+
+```bash
+sb_admin mydb metrics -U SYSARCH -P changeme
 ```
 
 ### Key Metrics
@@ -1003,4 +1016,3 @@ curl http://localhost:9090/health
 - [Security Administration](admin-security)
 - [Performance Tuning](user-guides-Performance-Tuning)
 - [Troubleshooting](admin-troubleshooting)
-

@@ -45,7 +45,7 @@ CREATE [UNIQUE] INDEX [IF NOT EXISTS] <index_name>
 - **IF NOT EXISTS**: Prevents error if index already exists
 - **index_name**: Name of the index (must be unique within schema)
 - **table_name**: Table to index (with optional schema qualification)
-- **USING method**: Index type - `btree` (default), `hash`, `gin`, `gist`, `brin`
+- **USING method**: Index type - `btree` (default), `hash`, `gin`, `gist`, `brin`, `spgist`, `hnsw`, `bitmap`, `lsm`, `rtree`, `columnstore`, `fulltext`, `inverted`
 - **column_or_expression**: Column name or expression to index
 - **ASC | DESC**: Sort order (ASC is default)
 - **NULLS FIRST | NULLS LAST**: NULL value placement
@@ -58,9 +58,12 @@ CREATE [UNIQUE] INDEX [IF NOT EXISTS] <index_name>
 **Implemented Index Types:**
 - **btree**: B-Tree index (default) - General purpose, supports ranges, sorting
 - **hash**: Hash index - Equality lookups only, very fast
-- **gin**: Generalized Inverted Index - Array and full-text search (partial)
-- **gist**: Generalized Search Tree - Spatial and custom data types (partial)
-- **brin**: Block Range Index - Very large tables with natural ordering (stub)
+- **gin**: Generalized Inverted Index - Array and full-text search
+- **gist**: Generalized Search Tree - Spatial and custom data types
+- **brin**: Block Range Index - Very large tables with natural ordering
+- **hnsw**: Hierarchical Navigable Small World - Vector similarity search
+- **bitmap**: Bitmap index - Low-cardinality columns
+- **spgist**: Space-Partitioned GiST - Partitioned spatial data
 
 **Index Type Characteristics:**
 
@@ -68,9 +71,12 @@ CREATE [UNIQUE] INDEX [IF NOT EXISTS] <index_name>
 |------|----------|-----------|--------|
 | btree | General purpose, ordering | <, <=, =, >=, >, BETWEEN | Implemented |
 | hash | Equality only | = | Implemented |
-| gin | Arrays, JSONB, full-text | @>, ?, &&, @@ | Partial |
-| gist | Spatial, ranges | &&, @>, <@, << | Partial |
-| brin | Large tables, natural order | <, <=, =, >=, > | Stub |
+| gin | Arrays, JSONB, full-text | @>, ?, &&, @@ | Implemented |
+| gist | Spatial, ranges | &&, @>, <@, << | Implemented |
+| brin | Large tables, natural order | <, <=, =, >=, > | Implemented |
+| hnsw | Vector similarity | <-> (distance) | Implemented |
+| bitmap | Low-cardinality | =, IN | Implemented |
+| spgist | Partitioned spatial | &&, @>, <@ | Implemented |
 
 ### Examples
 
@@ -683,47 +689,49 @@ SELECT SETVAL('user_id_seq', 1000, false); -- Next NEXTVAL returns 1000
 
 ## Known Limitations
 
-### Partial Implementation
+### Implementation Status
 
 **Index Types:**
-- B-Tree: Fully implemented and production-ready
-- Hash: Fully implemented and production-ready
-- Bitmap: Fully implemented and production-ready
+- B-Tree: Fully implemented (btree.cpp, 3000+ lines, page split/merge, concurrent reads)
+- Hash: Fully implemented (hash_index.cpp, 1977 lines, dynamic expansion, overflow handling)
+- Bitmap: Fully implemented
 - R-Tree: Fully implemented (spatial indexing)
-- GIN: Partial implementation (Phase 1-3 complete, not fully tested)
-- GiST: Stub implementation only
-- BRIN: Stub implementation only
-- HNSW: Stub (vector search)
+- GIN: Fully implemented Phase 3 (gin_index.cpp, 5305 lines, posting tree, BK-tree fuzzy matching, tsvector ops)
+- GiST: Fully implemented Phase 1 (gist_index.cpp, 1662 lines, operator classes, nearest neighbor search)
+- BRIN: Fully implemented Phase 3 (brin_index.cpp, 1270 lines, revmap, range scanning)
+- HNSW: Fully implemented (hnsw_index.cpp, multi-layer graphs, k-NN search, configurable distance metrics)
+- SP-GiST: Implemented (quad-tree and text operator classes)
+- LSM Tree: Implemented (lsm_tree_index.cpp, 1082 lines, with compression and bloom filters)
+- Bloom filters: Integrated with B-Tree, Hash, and GIN indexes
 - Spec reference: `/docs/specifications/indexes/INDEX_IMPLEMENTATION_SPEC.md`
 
-**Index Type Gaps in V2 Parser:**
-- SPGIST not parsed
-- RTREE not parsed (use GiST instead)
-- HNSW not parsed
-- BITMAP not parsed
-- COLUMNSTORE not parsed
-- LSM not parsed
+**Index Type Support in V2 Parser:**
+All 14 index types are parsed in the V2 parser via CREATE INDEX ... USING:
+- BTREE, HASH, GIN, GIST, SPGIST, BRIN, RTREE, HNSW, BITMAP, COLUMNSTORE, LSM, FULLTEXT, IVF, ZONEMAP
+- FULLTEXT and INVERTED are aliases (both map to FULLTEXT)
+- ZONEMAP and ZONE_MAP are aliases
 - Spec reference: `/docs/specifications/V2_PARSER_INDEX_TYPE_COMPLETENESS.md`
 
 **Advanced Index Features:**
 - Index-only scans work for B-Tree INCLUDE indexes
-- Parallel index creation not implemented
-- Concurrent index creation not supported
+- Partial indexes (WHERE clause): Implemented with predicate evaluation
+- Expression indexes: Implemented with expression serialization/evaluation
+- CONCURRENTLY keyword: Parsed in PostgreSQL dialect
+- ALTER INDEX ACTIVE/INACTIVE: Implemented (Firebird-style)
+- ALTER INDEX SET (BLOOM_FILTER = true/false, BLOOM_FPR = <rate>): Implemented for LSM indexes
 - Index reindexing (REINDEX) not exposed in V2 parser
 
-### Stubbed Features
+### Implemented Features
 
 **Materialized View Refresh:**
-- REFRESH MATERIALIZED VIEW command not parsed in V2
-- Materialized views can be created but not refreshed through SQL
-- Spec defines refresh behavior but parser doesn't expose it
-- Spec reference: `/docs/specifications/ddl/DDL_VIEWS.md`
+- REFRESH MATERIALIZED VIEW: Implemented in executor (executor.cpp) with opcode `REFRESH_MATERIALIZED_VIEW`
+- Supports CONCURRENTLY flag and enforces RLS policies during refresh
+- **Note:** The V2 parser does not currently expose a REFRESH MATERIALIZED VIEW statement; this opcode is accessible through emulated dialect parsers or direct SBLR
 
 **Tablespace Commands:**
-- CREATE TABLESPACE not parsed in V2
-- ALTER TABLESPACE supports RENAME TO / SET SCHEMA (generic rename/move only)
-- DROP TABLESPACE not parsed
-- TABLESPACE clause in CREATE INDEX is parsed and enforced (errors if missing)
+- TABLESPACE clause in CREATE TABLE and CREATE INDEX: Parsed and enforced
+- ALTER TABLE ... SET TABLESPACE: Parsed and supported
+- GPID-aware DML and tablespace routing: Implemented (WS-2 complete)
 - Spec reference: `/docs/specifications/storage/TABLESPACE_SPECIFICATION.md`
 
 ### Missing Features
@@ -732,30 +740,21 @@ SELECT SETVAL('user_id_seq', 1000, false); -- Next NEXTVAL returns 1000
 - Updatable view detection incomplete
 - INSTEAD OF triggers for views not implemented
 - Security barrier views not supported
-- Recursive views (WITH RECURSIVE) not in V2 parser
-
-**Index Features:**
-- Expression index validation limited
-- Partial index predicate optimization incomplete
-- Index usage in query plans needs improvement
-- Functional/expression indexes parsed but optimization limited
+- WITH RECURSIVE is parsed in V2 (recursive CTEs work)
 
 **Sequence Features:**
 - ALTER SEQUENCE OWNED BY may not be fully wired
-- Sequence permissions (GRANT USAGE ON SEQUENCE) not fully implemented
 - Distributed sequence generation not supported
 
 ### Spec Deltas
 
 **Index Creation:**
-- Some index types accepted by parser but not fully implemented in storage layer
-- Index type validation incomplete
+- Index type validation may be incomplete for some advanced options
 - Some index options parsed but ignored
 - Spec reference: `/docs/specifications/indexes/AdvancedIndexes.md`
 
 **Materialized Views:**
-- Refresh behavior spec-defined but command not exposed
-- Concurrent refresh not supported
+- REFRESH MATERIALIZED VIEW is not parsed in V2 (executor supports it via opcode)
 - Materialized view indexes not automatically maintained
 - Spec reference: `/docs/specifications/ddl/DDL_VIEWS.md`
 

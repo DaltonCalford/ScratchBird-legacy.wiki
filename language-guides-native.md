@@ -1,7 +1,6 @@
 # Native ScratchBird SQL
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-18
+**Last Updated:** 2026-01-28
 
 ---
 
@@ -101,7 +100,7 @@ SQL Text
 ## Language Topics
 
 ### Data Definition
-- [Databases and Schemas](language-guides-native-01_databases_and_schemas) - CREATE DATABASE, CREATE SCHEMA
+- [Databases and Schemas](language-guides-native-01_databases_and_schemas) - CREATE DATABASE, CREATE SCHEMA, tablespaces, foreign data wrappers, synonyms, UDRs
 - [Tables and Constraints](language-guides-native-02_tables_and_constraints) - CREATE TABLE, constraints
 - [Indexes, Views, Sequences](language-guides-native-03_indexes_views_sequences) - Indexes, views, sequences
 - [Types and Domains](language-guides-native-04_types_and_domains) - Data types, custom domains
@@ -111,14 +110,14 @@ SQL Text
 - [DML: Modification](language-guides-native-07_dml_modification) - INSERT, UPDATE, DELETE
 
 ### Programmability
-- [Programmable SQL](language-guides-native-05_programmable_sql) - Stored procedures, triggers
+- [Programmable SQL](language-guides-native-05_programmable_sql) - Stored procedures, triggers, job scheduler
 - [Functions](language-guides-native-14_functions) - Built-in functions
 
 ### Administration
 - [Transactions](language-guides-native-08_transactions) - Transaction control, isolation
-- [Security (DCL)](language-guides-native-09_security_dcl) - Users, roles, permissions
+- [Security (DCL)](language-guides-native-09_security_dcl) - Users, roles, groups, permissions
 - [Session, SHOW, SET](language-guides-native-10_session_show_set) - Session management
-- [Utilities](language-guides-native-11_utilities) - EXPLAIN, COPY, maintenance
+- [Utilities](language-guides-native-11_utilities) - EXPLAIN, ANALYZE, COPY, SWEEP, CONNECT/DISCONNECT
 
 ### Reference
 - [Operators](language-guides-native-12_operators) - All operators
