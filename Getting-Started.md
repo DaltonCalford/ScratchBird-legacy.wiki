@@ -1,268 +1,40 @@
 # Getting Started
 
-**Last Updated:** 2026-01-30
+- Version: `0.1.0`
+- Baseline date: `2026-02-19`
 
----
-
-## Overview
-
-This guide helps you install ScratchBird, connect for the first time, and start running SQL queries. Choose your platform and follow the steps to get up and running.
-
----
-
-## Quick Start
-
-### 1. Choose Your Platform
-
-| Platform | Guide | Recommended For |
-|----------|-------|-----------------|
-| [Linux](installation-Linux) | Build from source or Docker | Production, development |
-| [Windows](installation-Windows) | Docker/WSL2 or Visual Studio | Development |
-| [macOS](installation-macOS) | Docker or Homebrew/source | Development |
-| [Kubernetes](installation-Kubernetes) | Helm or manifests | Cloud deployments |
-| [Docker](installation-Linux#method-2-docker-container) | Any platform | Quick evaluation |
-
-### 2. Start the Server
-
-After installation, start the ScratchBird server:
+## Build and Verify
 
 ```bash
-# Linux/macOS with systemd
-sudo systemctl start scratchbird
-
-# Foreground mode (development)
-sb_server -F --config /etc/scratchbird/sb_server.conf
-
-# Docker
-docker run -d -p 3092:3092 -p 5432:5432 scratchbird/scratchbird:latest
+cmake -S . -B build
+cmake --build build -j$(nproc)
+ctest --test-dir build --output-on-failure
 ```
 
-### 3. Connect
+Expected baseline: `3355` tests, all passing.
 
-ScratchBird supports multiple connection protocols:
-
-| Protocol | Port | Client |
-|----------|------|--------|
-| Native | 3092 | `sb_isql` |
-| PostgreSQL | 5432 | `psql`, JDBC, psycopg2 |
-| MySQL | 3306 | `mysql`, MySQL Connector |
-| Firebird | 3050 | Firebird clients |
-
-**Using the native client:**
-```bash
-sb_isql -H localhost -p 3092 -U admin -d scratchbird
-```
-
-**Using psql:**
-```bash
-psql -h localhost -p 5432 -U admin -d scratchbird
-```
-
-See [First Connection](getting-started-first-connection) for detailed instructions.
-
-### 4. Run Your First Query
-
-```sql
--- Create a table
-CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) UNIQUE
-);
-
--- Insert data
-INSERT INTO users (name, email) VALUES ('Alice', 'alice@example.com');
-
--- Query data
-SELECT * FROM users;
-```
-
-See [Basic SQL](getting-started-basic-sql) for a complete tutorial.
-
----
-
-## Getting Started Guides
-
-### Installation
-
-Step-by-step installation guides for each platform:
-
-- [Linux Installation](installation-Linux) - Ubuntu, Debian, Fedora, RHEL, Arch
-- [Windows Installation](installation-Windows) - Docker/WSL2 or Visual Studio build
-- [macOS Installation](installation-macOS) - Docker or Homebrew/source build
-- [Kubernetes Installation](installation-Kubernetes) - Helm charts and manifests
-
-### First Steps
-
-After installation, follow these guides:
-
-- [First Connection](getting-started-first-connection) - Connect using various clients
-- [Basic SQL](getting-started-basic-sql) - CRUD operations tutorial
-
----
-
-## Connection Quick Reference
-
-### Default Ports
-
-| Protocol | Port | Description |
-|----------|------|-------------|
-| Native | 3092 | ScratchBird native protocol |
-| PostgreSQL | 5432 | PostgreSQL wire protocol |
-| MySQL | 3306 | MySQL wire protocol |
-| Firebird | 3050 | Firebird wire protocol |
-| Metrics | 9090 | Prometheus metrics (optional) |
-
-### Connection Strings
-
-**Native:**
-```
-host=localhost port=3092 dbname=scratchbird user=admin password=secret
-```
-
-**PostgreSQL:**
-```
-postgresql://admin:secret@localhost:5432/scratchbird
-```
-
-**MySQL:**
-```
-mysql://admin:secret@localhost:3306/scratchbird
-```
-
-### Default Credentials
-
-| Setting | Default Value |
-|---------|---------------|
-| Username | `admin` |
-| Database | `scratchbird` |
-| Data directory | `/var/lib/scratchbird` |
-| Config file | `/etc/scratchbird/sb_server.conf` |
-
----
-
-## Verify Your Installation
-
-Run these commands to verify ScratchBird is working:
+## Start Core Server
 
 ```bash
-# Check server status
-sudo systemctl status scratchbird  # Linux with systemd
-
-# Check listening ports
-ss -tlnp | grep -E '3092|5432|3306'
-
-# Connect and run a test query
-sb_isql -H localhost -p 3092 -U admin -c "SELECT version()"
+./build/src/sb_server --config ./sb_config.ini.example
 ```
 
-Expected output:
-```
-                  version
---------------------------------------------
- ScratchBird Alpha on Linux x86_64
-(1 row)
-```
+## Listener/Parser Binaries
 
----
+- `sb_listener_native`, `sb_parser_native`
+- `sb_listener_pg`, `sb_parser_pg`
+- `sb_listener_mysql`, `sb_parser_mysql`
+- `sb_listener_fb`, `sb_parser_fb`
 
-## Common Tasks
+## First Steps
 
-### Create a Database
+1. Create/open a database.
+2. Start listener(s) for required protocol(s).
+3. Connect with protocol-appropriate client.
+4. Run first DDL/DML and validate responses.
 
-```sql
-CREATE DATABASE myapp;
-```
+## Read Next
 
-### Create a Table
-
-```sql
-CREATE TABLE products (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    price DECIMAL(10, 2)
-);
-```
-
-### Insert Data
-
-```sql
-INSERT INTO products (name, price) VALUES ('Widget', 19.99);
-```
-
-### Query Data
-
-```sql
-SELECT * FROM products WHERE price > 10;
-```
-
----
-
-## Troubleshooting
-
-### Server Won't Start
-
-```bash
-# Check configuration
-sb_server --config /etc/scratchbird/sb_server.conf --check
-
-# Check if ports are in use
-ss -tlnp | grep 3092
-
-# View logs
-sudo journalctl -u scratchbird -n 50
-```
-
-### Connection Refused
-
-```bash
-# Verify server is running
-pgrep sb_server
-
-# Check firewall
-sudo ufw status  # Ubuntu
-sudo firewall-cmd --list-all  # RHEL/Fedora
-```
-
-### Authentication Failed
-
-```bash
-# Check user exists
-sb_isql -H localhost -U admin -c "SELECT * FROM sb_catalog.users"
-```
-
-See platform-specific troubleshooting in each installation guide.
-
----
-
-## Next Steps
-
-After completing the getting started guide:
-
-### Learn SQL
-- [Native SQL Guide](language-guides-native) - Complete SQL reference
-- [Data Types](reference-Data-Types) - Supported data types
-- [Functions](reference-Functions) - Built-in functions
-
-### Build Applications
-- [Tutorials](tutorials) - Step-by-step application guides
-- [Driver Documentation](drivers-Driver-Comparison) - Language-specific drivers
-  - If you installed ScratchBird with the installer, you can add driver packs later via:
-    `sb_setup --interactive` (select the driver packages you want)
-
-### Administration
-- [CLI Tools](cli-tools) - Command-line utilities
-- [Backup and Restore](admin-backup-restore) - Data protection
-- [Security](admin-security) - Authentication and TLS
-
-### Development
-- [Developer Guide](developer-guide) - Internal architecture
-- [Contributing](Contributing) - How to contribute
-
----
-
-## Getting Help
-
-- **Documentation:** Browse the [wiki](Home)
-- **Issues:** Report bugs at [GitHub Issues](https://github.com/scratchbird/scratchbird/issues)
-- **Discussions:** Ask questions in [GitHub Discussions](https://github.com/scratchbird/scratchbird/discussions)
+- Full developer guide: `developer-guide/Developer-Guide.md`
+- Native parser reference: `language-guides/native/Language-Reference.md`
+- User docs index: `../../docs/user-documentation/index.md`

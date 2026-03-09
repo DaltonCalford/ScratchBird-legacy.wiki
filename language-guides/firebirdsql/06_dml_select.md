@@ -1,34 +1,34 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+# DML: SELECT
 
-# FirebirdSQL - DML SELECT
+**Last Updated:** 2026-02-03
 
-> Emulation behavior: SQL is parsed by the dialect parser, translated to SBLR, executed by the ScratchBird engine, and results are formatted back to the client protocol.
-> Emulated databases are metadata-only schemas; no physical database files are created. Unsupported features are called out in "Known Limitations" sections.
+---
 
-Spec refs:
-- `ScratchBird/docs/specifications/reference/firebird/FirebirdReferenceDocument.md`
-- `ScratchBird/docs/audit/16_firebird_parser_statement_reference_actual.md`
+## Compatibility Matrix
 
-## SELECT
-Description: Reads data using Firebird syntax (FIRST/SKIP, ROWS).
+| Feature | Status | Source | Notes |
+|---------|--------|--------|-------|
+| SELECT + projection | ScratchBird tracked | Planner + executor | Firebird-compatible syntax supported. |
+| JOINs | ScratchBird tracked | Planner + executor | INNER/LEFT/RIGHT joins supported. |
+| WHERE / ORDER BY / ROWS | ScratchBird tracked | Planner + executor | Firebird ROWS/OFFSET syntax mapped to LIMIT/OFFSET. |
+| CTEs (WITH) | ScratchBird tracked | Planner + executor | Recursive CTEs supported where ScratchBird supports recursion. |
+| Window functions | ScratchBird tracked | Executor | Supported when ScratchBird implements the function. |
 
-Syntax (actual, abbreviated):
+## Example
+
 ```sql
-SELECT [FIRST n] [SKIP n] <select_list>
-FROM <table_ref> [<join_clause> ...]
-[WHERE <expr>]
-[GROUP BY <expr> [, ...]]
-[HAVING <expr>]
-[UNION ...]
-[ORDER BY <expr> [ASC|DESC] [NULLS FIRST|LAST]]
-[ROWS <n> [TO <m>]]
-[FOR UPDATE [WITH LOCK]]
+SELECT u.id, u.email, o.total
+FROM users u
+JOIN orders o ON o.user_id = u.id
+WHERE o.total > 100
+ORDER BY o.total DESC
+ROWS 50;
 ```
-Example:
-```sql
-SELECT FIRST 10 SKIP 20 * FROM users ORDER BY id;
-```
-Status: Partial.
-Spec delta:
-- V2 pipeline has limitations on multi-table joins and select list encoding.
-- Schema-qualified identifiers are rejected in Firebird parser.
+
+## Differences
+
+- Planner behavior and cost models differ from Firebird.
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

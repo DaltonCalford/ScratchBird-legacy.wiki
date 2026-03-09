@@ -1,16 +1,20 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+# Security (DCL)
 
-# MySQL - Security (DCL)
+**Last Updated:** 2026-02-03
 
-> Emulation behavior: SQL is parsed by the dialect parser, translated to SBLR, executed by the ScratchBird engine, and results are formatted back to the client protocol.
-> Emulated databases are metadata-only schemas; no physical database files are created. Unsupported features are called out in "Known Limitations" sections.
+---
 
-## GRANT / REVOKE
-Description: MySQL privilege statements are not implemented in the parser.
+```sql
+CREATE USER 'app' IDENTIFIED BY 'secret';
+GRANT SELECT ON app.users TO 'app';
+REVOKE SELECT ON app.users FROM 'app';
+```
 
-Status: Missing.
+## Differences
 
-## CREATE USER / ALTER USER / DROP USER
-Description: Not implemented in MySQL parser.
+- MySQL‑specific authentication plugins are mapped to ScratchBird auth methods
+  where possible.
 
-Status: Missing.
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

@@ -1,15 +1,12 @@
-# SBLR and BLR Mapping
+# SBLR
 
-SBLR is the internal bytecode executed by the engine. Emulated parsers compile
-external SQL into SBLR, and the engine validates and executes it.
+**Last Updated:** 2026-02-03
 
-## Primary Specs
+---
 
-- `../../docs/specifications/sblr/`
-- `../../docs/specifications/sblr/SBLR_OPCODE_REGISTRY.md`
-- `../../docs/specifications/sblr/SBLR_RUNTIME.md`
+SBLR (ScratchBird Language Representation) is the bytecode format for all
+statements. Parsers translate SQL into SBLR; the engine executes SBLR only.
 
-## BLR Mapping
+---
 
-- `../../docs/specifications/sblr/FIREBIRD_BLR_TO_SBLR_MAPPING.md`
-- `../../docs/specifications/sblr/FIREBIRD_BLR_FIXTURES.md`
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

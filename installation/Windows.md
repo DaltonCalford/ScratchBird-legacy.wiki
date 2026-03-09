@@ -1,13 +1,12 @@
-# Windows Installation
+# Windows
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-09
+**Last Updated:** 2026-02-03
 
-Windows packaging is evolving. Use one of these paths:
+---
 
-1) Build from source
-2) Use a container (Docker/WSL2)
+Installation details are maintained in the repository specs and build scripts.
+Refer to the project README and deployment specifications for current steps.
 
-See:
-- `docs/user-documentation/installation/`
-- `docs/development/BUILD_INSTRUCTIONS.md`
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

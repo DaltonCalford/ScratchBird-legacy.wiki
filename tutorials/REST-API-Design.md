@@ -1,21 +1,47 @@
 # REST API Design
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-18
+**Last Updated:** 2026-02-03
 
-A starter checklist for building a REST API backed by ScratchBird.
+---
 
-## Steps
+## Goals
 
-1) Model your resources (tables + constraints).
-2) Add indexes for lookup patterns.
-3) Wrap writes in explicit transactions.
-4) Apply role-based permissions and RLS/CLS if needed.
-5) Use parameterized queries in the API layer.
+Design REST endpoints that map cleanly to ScratchBird SQL and transaction
+boundaries.
 
-## References
+---
 
-- [Transactions](../user-guides/Transactions.md)
-- [Indexes](../user-guides/Indexes.md)
-- [Security](../user-guides/Security.md)
-- [SQL Syntax](../reference/SQL-Syntax.md)
+## Patterns
+
+- Use transactions for multi‑statement operations.
+- Prefer explicit pagination (limit/offset or keyset).
+- Map SQLSTATE codes to HTTP errors.
+- Validate inputs before SQL execution.
+- Avoid long‑running transactions in request handlers.
+
+### Example: Pagination
+
+```sql
+SELECT * FROM app.orders
+ORDER BY id
+LIMIT 50 OFFSET 100;
+```
+
+### Example: Transaction Boundary
+
+```sql
+BEGIN;
+UPDATE app.accounts SET balance = balance - 10 WHERE id = 1;
+UPDATE app.accounts SET balance = balance + 10 WHERE id = 2;
+COMMIT;
+```
+
+### Example: Error Mapping
+
+- 23505 (unique violation) -> HTTP 409
+- 23503 (foreign key) -> HTTP 409
+- 22001 (data too long) -> HTTP 400
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

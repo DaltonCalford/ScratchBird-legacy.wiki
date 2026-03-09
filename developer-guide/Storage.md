@@ -1,16 +1,12 @@
 # Storage
 
-Storage is MGA-first; write-after log is optional and not required for recovery.
+**Last Updated:** 2026-02-03
 
-## Primary Specs
+---
 
-- `../../docs/specifications/STORAGE_ENGINE_MAIN.md`
-- `../../docs/specifications/storage/`
-- `../../docs/specifications/ON_DISK_FORMAT.md`
-- `../../docs/specifications/storage/STORAGE_ENGINE_BUFFER_POOL.md`
-- `../../docs/specifications/storage/STORAGE_ENGINE_HEAP.md`
+Storage is page‑oriented with tablespaces and a buffer pool. MGA visibility
+rules are enforced at read time, with old versions reclaimed by sweep/GC.
 
-## Indexing
+---
 
-- `../../docs/specifications/indexes/`
-- `../../docs/specifications/INDEX_ARCHITECTURE.md`
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

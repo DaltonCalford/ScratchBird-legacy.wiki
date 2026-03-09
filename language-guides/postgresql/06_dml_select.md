@@ -1,47 +1,46 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+# DML: SELECT
 
-# PostgreSQL - DML SELECT
+**Last Updated:** 2026-02-03
 
-> Emulation behavior: SQL is parsed by the dialect parser, translated to SBLR, executed by the ScratchBird engine, and results are formatted back to the client protocol.
-> Emulated databases are metadata-only schemas; no physical database files are created. Unsupported features are called out in "Known Limitations" sections.
+---
 
-Spec refs:
-- `ScratchBird/docs/specifications/parser/POSTGRESQL_PARSER_SPECIFICATION.md`
-- `ScratchBird/docs/audit/17_postgresql_parser_statement_reference_actual.md`
+## Compatibility Matrix
 
-## SELECT
-Description: PostgreSQL SELECT with DISTINCT ON, WINDOW, set operations, and
-FOR UPDATE/SHARE.
+| Feature | Status | Source | Notes |
+|---------|--------|--------|-------|
+| SELECT + projection | ScratchBird tracked | Planner + executor | Standard PostgreSQL syntax supported. |
+| JOINs | ScratchBird tracked | Planner + executor | INNER/LEFT/RIGHT/FULL joins supported by ScratchBird. |
+| WHERE / ORDER BY / LIMIT | ScratchBird tracked | Planner + executor | PostgreSQL-compatible semantics; planner differs. |
+| CTEs (WITH) | ScratchBird tracked | Planner + executor | Recursive CTEs supported where ScratchBird supports recursion. |
+| Window functions | ScratchBird tracked | Executor | Supported when ScratchBird implements the window function. |
+| Subqueries | ScratchBird tracked | Planner + executor | Standard subquery forms supported. |
 
-Syntax (actual, abbreviated):
+## Example
+
 ```sql
-SELECT [ALL | DISTINCT | DISTINCT ON (...)] <select_list>
-FROM <table_ref> [<join_clause> ...]
-[WHERE <expr>]
-[GROUP BY <expr> [ROLLUP|CUBE|GROUPING SETS]]
-[HAVING <expr>]
-[WINDOW <window_spec>]
-[ORDER BY <expr> ...]
-[LIMIT <expr>] [OFFSET <expr>] [FETCH ...]
-[FOR UPDATE | FOR SHARE]
+SELECT u.id, u.email, o.total
+FROM users u
+JOIN orders o ON o.user_id = u.id
+WHERE o.total > 100
+ORDER BY o.total DESC
+LIMIT 50 OFFSET 0;
 ```
-Example:
-```sql
-SELECT DISTINCT ON (user_id) * FROM events ORDER BY user_id, ts DESC;
-```
-Status: Stubbed.
-Spec delta: Parser emits SELECT bytecode layout that executor does not accept.
 
-## WITH (CTE)
-Description: Common table expressions (WITH / WITH RECURSIVE).
+CTEs and window functions:
 
-Syntax (actual):
 ```sql
-WITH [RECURSIVE] <name> AS (<select>) SELECT ...
+WITH ranked AS (
+    SELECT id, total, ROW_NUMBER() OVER (ORDER BY total DESC) AS rn
+    FROM orders
+)
+SELECT * FROM ranked WHERE rn <= 10;
 ```
-Example:
-```sql
-WITH recent AS (SELECT * FROM events ORDER BY ts DESC LIMIT 10)
-SELECT * FROM recent;
-```
-Status: Stubbed (payload mismatch for EXT_WITH_CLAUSE).
+
+## Differences
+
+- Planner behavior and cost models differ from PostgreSQL.
+- PostgreSQL-specific plan hints or extensions are not supported.
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

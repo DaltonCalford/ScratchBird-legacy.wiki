@@ -1,12 +1,22 @@
 # Performance Issues
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-09
+**Last Updated:** 2026-02-03
 
-Check:
-- Buffer pool sizing
-- Query plans
-- Index usage
+---
 
-See:
-- `docs/user-documentation/admin/performance-tuning.md`
+## Checklist
+
+- Verify index usage with EXPLAIN.
+- Check long‑running transactions.
+- Monitor cache hit ratio and I/O.
+- Identify large sequential scans.
+
+## Example
+
+```sql
+EXPLAIN SELECT * FROM app.orders WHERE total > 100;
+```
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

@@ -1,15 +1,26 @@
 # Common Errors
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-09
+**Last Updated:** 2026-02-03
 
-## Connection Refused
-- Verify server is running and ports are open.
-- Confirm protocol port (3092/5432/3306/3050).
+---
 
-## Authentication Failed
-- Verify user credentials and auth method.
-- Confirm the dialect parser/adapter matches the client protocol.
+## Connection Errors
 
-See:
-- `docs/user-documentation/admin/troubleshooting.md`
+- **Authentication failed**: Verify user/password and HBA rules.
+- **Connection refused**: Confirm listener enabled and port open.
+- **Timeouts**: Check firewall, host, and server load.
+
+## SQL Errors
+
+- **Syntax error**: Confirm dialect and quoting rules.
+- **Permission denied**: Verify GRANT/REVOKE for the object.
+- **Object not found**: Check schema search path and qualified names.
+
+## Storage Errors
+
+- **Out of space**: Verify data directory capacity and cleanup.
+- **I/O errors**: Check disk health and OS logs.
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

@@ -1,13 +1,12 @@
-# Linux Installation
+# Linux
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-09
+**Last Updated:** 2026-02-03
 
-Linux distribution packaging is evolving. Use one of these paths:
+---
 
-1) Build from source (recommended for Alpha)
-2) Use a container (Docker)
+Installation details are maintained in the repository specs and build scripts.
+Refer to the project README and deployment specifications for current steps.
 
-See:
-- `docs/user-documentation/installation/`
-- `docs/development/BUILD_INSTRUCTIONS.md`
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

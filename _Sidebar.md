@@ -1,161 +1,54 @@
-### 🏠 [Home](Home)
+### Home
 
----
+- [Wiki Home](Home)
+- [Getting Started](Getting-Started)
 
-### 🚀 Getting Started
-- [Quick Start](Getting-Started)
-- [FAQ](FAQ)
+### Release and Status
 
----
-
-### 🧭 Developers Guide
-- [Overview](developer-guide)
-- [Architecture](developer-guide-Architecture)
-- [Core Engine](developer-guide-Core-Engine)
-- [Storage](developer-guide-Storage)
-- [Transactions (MGA)](developer-guide-Transactions)
-- [SBLR and BLR Mapping](developer-guide-SBLR)
-- [Parsers and Emulation](developer-guide-Parsers)
-- [Network and Listeners](developer-guide-Network-Listeners)
-- [Security](developer-guide-Security)
-- [Testing and Audit](developer-guide-Testing-and-Audit)
-
----
-
-### 🧰 Command Line Tools
-- [Overview](cli-tools)
-- [sb_server](cli-tools-sb-server)
-- [sb_isql](cli-tools-sb-isql)
-- [sb_fb_isql](cli-tools-sb-fb-isql)
-- [sb_pg_isql](cli-tools-sb-pg-isql)
-- [sb_my_isql](cli-tools-sb-my-isql)
-- [sb_security](cli-tools-sb-security)
-- [sb_backup](cli-tools-sb-backup)
-- [sb_verify](cli-tools-sb-verify)
-- [sb_admin](cli-tools-sb-admin)
-
----
-
-### 🧾 Language Guides
-- [Overview](language-guides)
-- [ScratchBird Native (V2)](language-guides-native)
-- [Firebird SQL Emulation](language-guides-firebirdsql)
-- [PostgreSQL Emulation](language-guides-postgresql)
-- [MySQL Emulation](language-guides-mysql)
-
----
-
-### 📦 Installation
-- [Docker](installation-Docker)
-- [Linux](installation-Linux)
-- [Windows](installation-Windows)
-- [macOS](installation-macOS)
-- [Kubernetes](installation-Kubernetes)
-- [AppImage](installation-AppImage)
-- [DEB Package](installation-DEB-Package)
-- [RPM Package](installation-RPM-Package)
-- [Homebrew](installation-Homebrew)
-
----
-
-### 💻 Drivers
-- [Python](drivers-Python)
-- [Node.js/TypeScript](drivers-NodeJS-TypeScript)
-- [Java JDBC](drivers-Java-JDBC)
-- [C#/.NET](drivers-CSharp-DotNet)
-- [Go](drivers-Go)
-- [PHP](drivers-PHP)
-- [Pascal/Delphi](drivers-Pascal-Delphi)
-- [Ruby](drivers-Ruby)
-- [Rust](drivers-Rust)
-- [R](drivers-R)
-- [ODBC](drivers-ODBC)
-
----
-
-### 🔄 Migration
-- [Overview](migration-Migration-Overview)
-- [From Firebird](migration-From-Firebird) ⭐
-- [From PostgreSQL](migration-From-PostgreSQL)
-- [From MySQL](migration-From-MySQL)
-- [Checklist](migration-Migration-Checklist)
-
----
-
-### 📖 User Guides
-- [Transactions](user-guides-Transactions)
-- [Sequences](user-guides-Sequences)
-- [Indexes](user-guides-Indexes)
-- [Triggers](user-guides-Triggers)
-- [Trigger Cheat Sheet](user-guides-Trigger-Cheat-Sheet)
-- [Procedures](user-guides-Procedures)
-- [Security](user-guides-Security)
-- [Backup & Restore](user-guides-Backup-Restore)
-- [Performance](user-guides-Performance-Tuning)
-- [Vector Search](user-guides-Vector-Search)
-
----
-
-### 🛡️ Administration
-- [Overview](admin)
-- [Backup & Restore](admin-backup-restore)
-- [Monitoring](admin-monitoring)
-- [Security](admin-security)
-- [User Management](admin-user-management)
-- [Troubleshooting](admin-troubleshooting)
-
----
-
-### ⚙️ Configuration
-- [sb_server.conf](configuration-sb_server.conf)
-- [hba.conf](configuration-hba.conf)
-
----
-
-### 🌐 Connectivity
-- [PostgreSQL Clients](connectivity-postgresql-clients)
-
----
-
-### 📱 Applications
-- [WordPress](applications-WordPress)
-
----
-
-### 🎓 Tutorials
-- [First Application](tutorials-First-Application)
-- [Python Flask App](tutorials-Web-App-Python-Flask)
-- [Node.js Express](tutorials-Web-App-NodeJS-Express)
-- [Delphi Desktop](tutorials-Desktop-App-Delphi)
-- [REST API Design](tutorials-REST-API-Design)
-- [Data Migration Project](tutorials-Data-Migration-Project)
-- [Docker Deployment](tutorials-Docker-Deployment)
-
----
-
-### 📚 Reference
-- [SQL Syntax](reference-SQL-Syntax)
-- [Data Types](reference-Data-Types)
 - [Feature Comparison](Feature-Comparison)
-- [Context Variables](reference-Context-Variables)
-- [Operators](reference-Operators)
-- [Functions](reference-Functions)
-- [Error Codes](reference-Error-Codes)
-- [Glossary](reference-Glossary)
+- [Documentation Plan](DOCUMENTATION_IMPROVEMENT_PLAN)
+- [Documentation Tracker](DOCUMENTATION_IMPROVEMENT_TRACKER)
 
----
+### Developer Docs
 
-### 🔧 Troubleshooting
-- [Common Errors](troubleshooting-Common-Errors)
-- [Performance Issues](troubleshooting-Performance-Issues)
-- [Connection Problems](troubleshooting-Connection-Problems)
-- [Installation Issues](troubleshooting-Installation-Issues)
-- [Debug Guide](troubleshooting-Debug-Guide)
+- [Developer Guide Index](developer-guide/README)
+- [Full Developer Guide](developer-guide/Developer-Guide)
+- [Architecture](developer-guide/Architecture)
+- [Core Engine](developer-guide/Core-Engine)
+- [Network and Listeners](developer-guide/Network-Listeners)
+- [Parsers](developer-guide/Parsers)
+- [SBLR](developer-guide/SBLR)
+- [Testing and Audit](developer-guide/Testing-and-Audit)
 
----
+### Language Guides
 
-### 🤝 Community
-- [Contributing](Contributing)
-- [Discord](https://discord.gg/scratchbird)
-- [GitHub](https://github.com/scratchbird/scratchbird)
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/scratchbird)
+- [Language Guide Index](language-guides/README)
+- [Native Guide](language-guides/native/README)
+- [Native Language Reference](language-guides/native/Language-Reference)
+- [PostgreSQL Emulation](language-guides/postgresql/README)
+- [MySQL Emulation](language-guides/mysql/README)
+- [Firebird Emulation](language-guides/firebirdsql/README)
+
+### User Guides
+
+- [User Guide Index](user-guides/README)
+- [Transactions](user-guides/Transactions)
+- [Indexes](user-guides/Indexes)
+- [Procedures](user-guides/Procedures)
+- [Security](user-guides/Security)
+- [Backup and Restore](user-guides/Backup-Restore)
+
+### Installation and Operations
+
+- [Installation Index](installation/README)
+- [Admin Index](admin/README)
+- [Troubleshooting](admin/troubleshooting)
+
+### Reference
+
+- [SQL Syntax](reference/SQL-Syntax)
+- [Data Types](reference/Data-Types)
+- [Operators](reference/Operators)
+- [Functions](reference/Functions)
+- [Context Variables](reference/Context-Variables)
+- [Error Codes](reference/Error-Codes)

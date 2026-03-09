@@ -1,20 +1,19 @@
 # Core Engine
 
-The engine is the sole authority for security, SBLR validation, and execution.
-Use these specs as the source of truth for engine behavior.
+**Last Updated:** 2026-02-03
 
-## Core Specs
+---
 
-- `../../docs/specifications/core/CORE_IMPLEMENTATION_SPECS_SUMMARY.md`
-- `../../docs/specifications/core/THREAD_SAFETY.md`
-- `../../docs/specifications/core/IMPLEMENTATION_RECOMMENDATIONS.md`
+The core engine executes SBLR bytecode, manages MGA transactions, and
+coordinates storage/index subsystems.
 
-## Execution and Runtime
+Key subsystems:
+- SBLR executor
+- Transaction manager (TIP/MGA)
+- Catalog manager
+- Buffer pool and page manager
+- Index subsystem
 
-- `../../docs/specifications/sblr/`
-- `../../docs/specifications/core/SYSTEM_CATALOG_RUNTIME.md`
+---
 
-## Scheduler and Jobs
-
-- `../../docs/specifications/scheduler/ALPHA_SCHEDULER_SPECIFICATION.md`
-- `../../docs/specifications/operations/`
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

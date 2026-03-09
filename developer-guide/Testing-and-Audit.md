@@ -1,14 +1,12 @@
 # Testing and Audit
 
-Use these locations for authoritative implementation audits and test status.
+**Last Updated:** 2026-02-03
 
-## Audit Outputs
+---
 
-- `../../docs/audit/`
-- `../../docs/findings/CONSOLIDATED_FINDINGS.md`
-- `../../docs/planning/CONSOLIDATED_FINDINGS_REMEDIATION_PLAN.md`
+ScratchBird uses unit/integration/stress tests and audit checklists to validate
+engine correctness. Tests are run via CTest and dialect‑specific harnesses.
 
-## Test References
+---
 
-- `../../docs/testing/`
-- `../../tests/compatibility/README.md`
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

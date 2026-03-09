@@ -1,28 +1,36 @@
 # Docker Deployment
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-18
+**Last Updated:** 2026-02-03
 
-A minimal deployment flow for Docker-based environments.
+---
 
-## Steps
+## Goal
 
-1) Pull the image.
-2) Run with volumes for data and config.
-3) Expose port `3092` for native clients.
+Run ScratchBird in a container with persistent storage and configuration.
+
+---
+
+## Example Layout
+
+- `./data` for database files
+- `./sb_server.conf` for configuration
+
+---
+
+## Example Run
 
 ```bash
-docker pull scratchbird/scratchbird:latest
-
-docker run -d \
-  --name scratchbird \
-  -p 3092:3092 \
-  -v scratchbird_data:/var/lib/scratchbird/data \
-  scratchbird/scratchbird:latest
+docker run -d   -p 3092:3092   -v $(pwd)/data:/var/lib/scratchbird   -v $(pwd)/sb_server.conf:/etc/scratchbird/sb_server.conf:ro   scratchbird/scratchbird:latest
 ```
 
-## References
+---
 
-- [Docker Install](../installation/Docker.md)
-- [Server CLI](../cli-tools/sb-server.md)
-- [Configuration](../configuration/sb_server.conf.md)
+## Common Adjustments
+
+- Add ports for additional listeners
+- Mount a TLS certificate directory
+- Adjust `sb_server.conf` limits
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

@@ -1,17 +1,13 @@
 # Parsers and Emulation
 
-Parsers translate dialect SQL into SBLR and format results back to the client
-protocol. Emulated parsers must not expose ScratchBird-only features.
+**Last Updated:** 2026-02-03
 
-## Primary Specs
+---
 
-- `../../docs/specifications/EMULATED_DATABASE_PARSER_SPECIFICATION.md`
-- `../../docs/specifications/parser/`
-- `../../docs/specifications/core/Y_VALVE_ARCHITECTURE.md`
+ScratchBird includes a native V2 parser and emulated parsers for PostgreSQL,
+MySQL, and Firebird. Each parser handles SQL text, maps it to SBLR, and formats
+results for the dialect.
 
-## Audit Language Guides (source of truth for implemented SQL)
+---
 
-- `../../docs/audit/languages/native/README.md`
-- `../../docs/audit/languages/firebirdsql/README.md`
-- `../../docs/audit/languages/postgresql/README.md`
-- `../../docs/audit/languages/mysql/README.md`
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

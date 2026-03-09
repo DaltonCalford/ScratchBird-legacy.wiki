@@ -1,26 +1,31 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+# Utilities
 
-# MySQL - Utilities
+**Last Updated:** 2026-02-03
 
-> Emulation behavior: SQL is parsed by the dialect parser, translated to SBLR, executed by the ScratchBird engine, and results are formatted back to the client protocol.
-> Emulated databases are metadata-only schemas; no physical database files are created. Unsupported features are called out in "Known Limitations" sections.
+---
 
-## LOCK TABLES / UNLOCK TABLES
-Description: Parsed but treated as no-op in executor.
-
-Syntax (actual):
 ```sql
-LOCK TABLES <table> READ|WRITE [, ...]
-UNLOCK TABLES
+EXPLAIN SELECT * FROM users WHERE id = 1;
+ANALYZE TABLE users;
 ```
-Example:
+
+## LOAD DATA
+
+MySQL `LOAD DATA INFILE` maps to ScratchBird bulk‑load when enabled, but
+server‑side file access is restricted.
+
 ```sql
-LOCK TABLES users WRITE;
-UNLOCK TABLES;
+LOAD DATA INFILE 'data.csv'
+INTO TABLE users
+FIELDS TERMINATED BY ','
+IGNORE 1 LINES;
 ```
-Status: Partial (no-op).
 
-## EXPLAIN / ANALYZE / COPY
-Description: Not implemented in MySQL parser.
+## Differences
 
-Status: Missing.
+- Server‑side file paths may be rejected.
+- `ANALYZE TABLE` maps to ScratchBird statistics update.
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

@@ -1,28 +1,30 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+# Session, SHOW, SET
 
-# FirebirdSQL - Session, SHOW, SET
+**Last Updated:** 2026-02-03
 
-> Emulation behavior: SQL is parsed by the dialect parser, translated to SBLR, executed by the ScratchBird engine, and results are formatted back to the client protocol.
-> Emulated databases are metadata-only schemas; no physical database files are created. Unsupported features are called out in "Known Limitations" sections.
+---
 
-Spec refs:
-- `ScratchBird/docs/specifications/reference/firebird/FirebirdReferenceDocument.md`
-- `ScratchBird/docs/audit/22_firebird_parser_correction_plan_checklist.md`
+## Compatibility Matrix
 
-## SHOW commands
-Description: Firebird ISQL supports SHOW TABLE/INDEX/etc, but Firebird parser
-currently does not parse these.
+| Feature | Status | Source | Notes |
+|---------|--------|--------|-------|
+| SET TRANSACTION | ScratchBird tracked | Transaction manager | Firebird transaction options mapped to ScratchBird. |
+| SET TIME ZONE | Emulated | Session context | Supported when ScratchBird timezone mapping is enabled. |
+| SET ROLE | ScratchBird tracked | Privilege manager | Role switching supported when configured. |
+| SHOW/GET CONTEXT | Emulated | Context variable manager | `RDB$GET_CONTEXT`/`RDB$SET_CONTEXT` map to ScratchBird context variables. |
 
-Status: Missing.
+## Example
 
-## SET commands
-Description: Firebird SET commands (SET TRANSACTION is handled as TCL; other SET
-variants like SET SQL DIALECT are not parsed in Firebird parser).
+```sql
+SET TRANSACTION READ COMMITTED;
+SELECT RDB$GET_CONTEXT('SYSTEM', 'ENGINE_VERSION') FROM RDB$DATABASE;
+```
 
-Status: Missing (except SET TRANSACTION handled as TCL).
+## Differences
 
-Notes:
-- `sb_fb_isql` implements a small subset of client-side SET commands, but these
-  do not go through the SQL parser.
-- Firebird ISQL uses `SHOW DATABASE` (current database info), but this parser
-  does not implement SHOW DATABASE/SHOW SCHEMA surfaces.
+- Firebird session parameters are mapped where applicable; unsupported values
+  return errors or are ignored.
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

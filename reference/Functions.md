@@ -1,7 +1,15 @@
-# Functions
+# Functions Reference
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-09
+**Last Updated:** 2026-02-03
 
-See:
-- `docs/audit/languages/*/14_functions.md`
+---
+
+ScratchBird function coverage is summarized in the Feature Catalog:
+
+- [Feature Catalog](Feature-Catalog.md)
+
+This includes native V2 core functions and the emulated dialect surfaces.
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

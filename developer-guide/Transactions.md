@@ -1,14 +1,13 @@
-# Transactions (MGA)
+# Transactions
 
-ScratchBird implements Firebird-style MGA with strict engine enforcement.
+**Last Updated:** 2026-02-03
 
-## Primary Specs
+---
 
-- `../../docs/specifications/TRANSACTION_MAIN.md`
-- `../../docs/specifications/TRANSACTION_MGA_CORE.md`
-- `../../docs/specifications/transaction/TRANSACTION_LOCK_MANAGER.md`
-- `../../docs/specifications/transaction/MGA_IMPLEMENTATION.md`
+ScratchBird uses Firebird‑style MGA for isolation and visibility. Transactions
+are tracked in TIP (Transaction Inventory Pages) and do not require a mandatory
+WAL.
 
-## Reference
+---
 
-- `../../docs/specifications/FIREBIRD_TRANSACTION_MODEL_SPEC.md`
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

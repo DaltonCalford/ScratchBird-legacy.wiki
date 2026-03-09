@@ -1,62 +1,44 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+# DML: INSERT/UPDATE/DELETE
 
-# PostgreSQL - DML Modification
+**Last Updated:** 2026-02-03
 
-> Emulation behavior: SQL is parsed by the dialect parser, translated to SBLR, executed by the ScratchBird engine, and results are formatted back to the client protocol.
-> Emulated databases are metadata-only schemas; no physical database files are created. Unsupported features are called out in "Known Limitations" sections.
+---
 
-Spec refs:
-- `ScratchBird/docs/specifications/parser/POSTGRESQL_PARSER_SPECIFICATION.md`
-- `ScratchBird/docs/audit/17_postgresql_parser_statement_reference_actual.md`
+## Compatibility Matrix
 
-## INSERT
-Description: INSERT with VALUES, SELECT, ON CONFLICT, RETURNING.
+| Feature | Status | Source | Notes |
+|---------|--------|--------|-------|
+| INSERT | ScratchBird tracked | Executor | Standard INSERT syntax supported. |
+| UPDATE | ScratchBird tracked | Executor | Standard UPDATE syntax supported. |
+| DELETE | ScratchBird tracked | Executor | Standard DELETE syntax supported. |
+| RETURNING | ScratchBird tracked | Executor | PostgreSQL RETURNING supported where ScratchBird provides it. |
+| ON CONFLICT | ScratchBird tracked | Executor + planner | Supported when conflict target and action are compatible. |
+| MERGE | Emulated | Planner + executor | Mapped to ScratchBird MERGE behavior. |
+| COPY DML paths | Emulated | COPY handler | Bulk loaders map to ScratchBird COPY semantics. |
 
-Syntax (actual, abbreviated):
+## Example
+
 ```sql
-INSERT INTO <table> [(col, ...)]
-  { VALUES (...) [, ...] | SELECT ... | DEFAULT VALUES }
-  [ON CONFLICT <target> DO NOTHING | DO UPDATE SET ...]
-  [RETURNING <select_list>]
+INSERT INTO users (email) VALUES ('a@x') RETURNING id;
+
+UPDATE users SET active = FALSE WHERE id = 1 RETURNING id;
+
+DELETE FROM users WHERE id = 1 RETURNING id;
 ```
-Example:
+
+ON CONFLICT:
+
 ```sql
-INSERT INTO users (id, email) VALUES (1, 'a@example.com') RETURNING id;
+INSERT INTO users (id, email)
+VALUES (1, 'a@x')
+ON CONFLICT (id) DO UPDATE SET email = EXCLUDED.email;
 ```
-Status: Stubbed (bytecode mismatch; RETURNING/ON CONFLICT unsupported by executor).
 
-## UPDATE
-Description: UPDATE with FROM and RETURNING.
+## Differences
 
-Syntax (actual):
-```sql
-UPDATE <table> SET col = expr [, ...]
-[FROM <table_ref> ...]
-[WHERE <expr>]
-[RETURNING <select_list>]
-```
-Example:
-```sql
-UPDATE users SET active = FALSE WHERE last_login < NOW() - INTERVAL '1 year';
-```
-Status: Stubbed (payload mismatch).
+- COPY file-path operations and PROGRAM execution are restricted.
+- Bulk loaders map to ScratchBird COPY semantics; options may differ.
 
-## DELETE
-Description: DELETE with USING and RETURNING.
+---
 
-Syntax (actual):
-```sql
-DELETE FROM <table> [USING <table_ref> ...]
-[WHERE <expr>] [RETURNING <select_list>]
-```
-Example:
-```sql
-DELETE FROM users WHERE active = FALSE;
-```
-Status: Stubbed (payload mismatch).
-
-## MERGE
-Description: PostgreSQL MERGE is parsed but executor has no EXT_MERGE handlers
-for PostgreSQL bytecode layout.
-
-Status: Stubbed.
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

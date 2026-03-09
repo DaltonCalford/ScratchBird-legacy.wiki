@@ -1,11 +1,36 @@
 # Vector Search
 
-**Status:** Alpha documentation (in progress)
-**Last Updated:** 2026-01-09
+**Last Updated:** 2026-02-03
 
-Vector types and HNSW indexing are specified for Alpha; check implementation
-status in current audits.
+---
 
-See:
-- `docs/specifications/indexes/HNSW_INDEX_SPEC.md`
-- `docs/audit/`
+ScratchBird includes a vector type and vector indexes (HNSW/IVF) for similarity
+search.
+
+## Create a Vector Column
+
+```sql
+CREATE TABLE embeddings (
+    id INTEGER PRIMARY KEY,
+    vec VECTOR(1536)
+);
+```
+
+## Indexing
+
+```sql
+CREATE INDEX idx_embeddings_vec ON embeddings USING HNSW (vec);
+```
+
+## Query Example
+
+```sql
+SELECT id
+FROM embeddings
+ORDER BY vec <-> :query_vec
+LIMIT 10;
+```
+
+---
+
+*Last updated: 2026-02-03 | Wiki version synced with codebase*

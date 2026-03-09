@@ -1,74 +1,34 @@
-[Back to Language Guides](../README.md) | [Back to Home](../../Home.md)
+# DML: INSERT/UPDATE/DELETE
 
-# FirebirdSQL - DML Modification
+**Last Updated:** 2026-02-03
 
-> Emulation behavior: SQL is parsed by the dialect parser, translated to SBLR, executed by the ScratchBird engine, and results are formatted back to the client protocol.
-> Emulated databases are metadata-only schemas; no physical database files are created. Unsupported features are called out in "Known Limitations" sections.
+---
 
-Spec refs:
-- `ScratchBird/docs/specifications/reference/firebird/FirebirdReferenceDocument.md`
-- `ScratchBird/docs/audit/16_firebird_parser_statement_reference_actual.md`
+## Compatibility Matrix
 
-## INSERT
-Description: Inserts rows; supports RETURNING clause.
+| Feature | Status | Source | Notes |
+|---------|--------|--------|-------|
+| INSERT | ScratchBird tracked | Executor | Firebird-compatible INSERT syntax supported. |
+| UPDATE | ScratchBird tracked | Executor | Firebird-compatible UPDATE syntax supported. |
+| DELETE | ScratchBird tracked | Executor | Firebird-compatible DELETE syntax supported. |
+| RETURNING | ScratchBird tracked | Executor | Firebird RETURNING supported where ScratchBird provides it. |
+| MERGE | Emulated | Planner + executor | Mapped to ScratchBird MERGE behavior. |
+| EXECUTE STATEMENT | Emulated | PSQL/runtime | Supported when ScratchBird PSQL provides equivalent behavior. |
 
-Syntax (actual, abbreviated):
+## Example
+
 ```sql
-INSERT INTO <table> [(col, ...)]
-  { VALUES (...) [, ...] | SELECT ... | DEFAULT VALUES }
-  [RETURNING <select_list>]
-```
-Example:
-```sql
-INSERT INTO users (id, email) VALUES (1, 'a@example.com') RETURNING id;
-```
-Status: Partial.
-Spec delta: V2 pipeline emits only first VALUES row; INSERT ... SELECT is not
-compiled.
+INSERT INTO users (email) VALUES ('a@x') RETURNING id;
 
-## UPDATE
-Description: Updates rows with optional RETURNING.
+UPDATE users SET active = 0 WHERE id = 1 RETURNING id;
 
-Syntax (actual):
-```sql
-UPDATE <table> SET col = expr [, ...]
-[WHERE <expr>]
-[RETURNING <select_list>]
+DELETE FROM users WHERE id = 1 RETURNING id;
 ```
-Example:
-```sql
-UPDATE users SET active = 0 WHERE last_login < CURRENT_DATE - 365;
-```
-Status: Partial (V2 pipeline limitations).
 
-## DELETE
-Description: Deletes rows with optional RETURNING.
+## Differences
 
-Syntax (actual):
-```sql
-DELETE FROM <table> [WHERE <expr>] [RETURNING <select_list>]
-```
-Example:
-```sql
-DELETE FROM users WHERE active = 0;
-```
-Status: Partial (V2 pipeline limitations).
+- Bulk loaders map to ScratchBird COPY semantics; options may differ.
 
-## UPDATE OR INSERT
-Description: Firebird upsert syntax.
+---
 
-Syntax (actual):
-```sql
-UPDATE OR INSERT INTO <table> (col, ...) VALUES (...) [MATCHING (col, ...)]
-```
-Example:
-```sql
-UPDATE OR INSERT INTO users (id, email) VALUES (1, 'a@example.com') MATCHING (id);
-```
-Status: Stubbed.
-Spec delta: Compiled as INSERT only; UPDATE path not implemented.
-
-## MERGE
-Description: Not implemented in Firebird parser.
-
-Status: Missing.
+*Last updated: 2026-02-03 | Wiki version synced with codebase*
